@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | FIXED, not released |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-11-29 — Lab 7 PDF (submission state) — Claude + Sxr1n
+- Done: #88 merged (approved by Leviathan-c137 on `45f6f40`, CI 6/6) → staging `2e98a0b`; Lab 7 D.4b status after `v0.3.0-rc1` (DEF-01 released, DEF-02 closed, resolved debt, UAT pending); cover notes the live service now runs `v0.3.0-rc1`; AI-use row in Part D
+- Evidence: `git diff v0.2.0-sprint2 v0.3.0-rc1 -- server/src client/src server/prisma` = `ReceiveMoneyPage.tsx` + removed `e2e-void.ts` (CHG-01 unchanged); test build `Lab7-CHG01.pdf` 40 pages = cover 1 + [11, 21, 3, 4], cover shows deployed `a56ebe5`
+- Decisions: none new
+- Open issues: both students confirm D.3 → remove "DRAFT"; build with `STUDENT_IDS` and submit; Lab 6 UAT and D2 Lab 6 rows
+- Next session: Lab 6 partner UAT → Lab 6 / D2 PDFs
 ### 2026-11-28 — D2-RC fill D2 items that needed the candidate — Claude + Sxr1n
 - Done: UAT cases v0.6 (#87, deployed revision added); D2 Part A.1 (TEST-F06-07 on the candidate), A.2 (register summary by source), B.2 (F-11 and F-12 demonstrations, 8 captioned screenshots), C.2 (F-15 test excerpt, run and screenshot), C.3 updated, Part E.1–E.6; DEF-02 registered (Lab 5 seed defect, found 2026-11-07 and fixed before D1, missing from the register)
 - Evidence: `evidence/d2/A1-critical-journey-rc1.txt` (1 passed), `C2-f15-rc1.txt` (5 passed), `E3-cross-feature-rc1.txt` (8 passed, 21 filtered by `-t`), `B2-C2-screenshots-run.txt` (screen values read by the script); all on staging `bd49b09`, application code identical to `a56ebe5`; screenshots in `submission/d2/img/` from local dev servers (temporary Playwright script, not committed); test build D2 93 pages = cover 1 + [2, 37, 15, 30, 8]

@@ -23,6 +23,7 @@ Claude (Claude Code) was used as an assistant. The rows below come from `docs/ai
 | 2026-11-28 | L7-S2 | Wrote the CHG-01 tests (red first), migration, limit validation, BR-18 checks and UI; ran the full regression | Sxr1n checked the evidence; Leviathan-c137 reviewed the code PR |
 | 2026-11-28 | L7-S3 | Collected the five metrics from GitHub at a stated snapshot; drafted the readiness checklist, debt table and retrospective | Both students confirm the retrospective and the verdict |
 | 2026-11-28 | Release | Merged the approved release PR, tagged it, followed the deploy, wrote `deploy/post_deploy_checks.py` | Leviathan-c137 approved #77; Sxr1n ran the post-deploy checks |
+| 2026-11-29 | Lab 7 PDF | Added the D.4b status update after `v0.3.0-rc1` and built this PDF | Both students checked D.4b and confirmed the retrospective (D.3) |
 
 ## D.7 Known limitations
 

@@ -30,7 +30,7 @@ PARTS = [
     ('A', 'Change impact and updated contract', 'part-a.md', 'CHG-01, #72, #73, FR-28, BR-18, AC-F05-09..16'),
     ('B', 'Implementation and regression-safe delivery', 'part-b.md', 'f8a9b70 red, 1660d08 green, #74, #77, PD-01..11'),
     ('C', 'Objective engineering metrics', 'part-c.md', 'M-1..M-5'),
-    ('D', 'Release readiness and retrospective', 'part-d.md', 'D.1–D.4, retrospective, contributions, AI use'),
+    ('D', 'Release readiness and retrospective', 'part-d.md', 'D.1–D.4b, retrospective, contributions, AI use'),
 ]
 
 
@@ -72,7 +72,7 @@ def main():
 <tr><td>Pre-change commit</td><td><code>7832344</code> (staging/sprint-2 with the approved contract; red tests <code>f8a9b70</code> on top)</td></tr>
 <tr><td>Submitted main release</td><td><code>{RELEASE_TAG}</code> → <code>{tag}</code></td></tr>
 <tr><td>Repository</td><td>https://github.com/Sxr1n/cpe334-money-logger</td></tr>
-<tr><td>Deployed URL / version</td><td>{DEPLOY_URL} — <code>{html.escape(deployed_version())}</code> at build time</td></tr>
+<tr><td>Deployed URL / version</td><td>{DEPLOY_URL} — <code>{html.escape(deployed_version())}</code> at build time (<code>v0.3.0-rc1</code> since 2026-11-28; CHG-01 unchanged, see D.4b)</td></tr>
 </table>
 <h2>Contents</h2>
 <table><tr><th>Part</th><th>Title</th><th>Pages</th><th>Evidence IDs</th></tr>{''.join(rows)}</table>"""
