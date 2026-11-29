@@ -1,0 +1,56 @@
+# DEF-03 RED (Lab 6 controlled exercise, Issue #92) - run 2026-11-29 19:52 local on commit 98efb05 (exercise/lab6-controlled = deployed revision s87ce2df5-00008-yon, tag uat2)
+# Regression test TEST-F04-08 (written for DEF-01, e2e/def01-receive-balance.spec.ts) reproduces the reported behaviour
+# Command: npx playwright test --grep "TEST-F04-08" --reporter=list  (PW_CHANNEL=chrome; global setup resets and seeds the local dev DB)
+
+[WebServer] (node:39744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:45524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › e2e\def01-receive-balance.spec.ts:8:1 › TEST-F04-08 after Save the Receiving account select shows the updated balance without a reload (18.7s)
+
+
+  1) [desktop] › e2e\def01-receive-balance.spec.ts:8:1 › TEST-F04-08 after Save the Receiving account select shows the updated balance without a reload 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#primaryAccountSelect').locator('option').filter({ hasText: 'DEF01 Purse 1795956714945 (฿1.00)' })
+    Expected: 1
+    Received: 0
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#primaryAccountSelect').locator('option').filter({ hasText: 'DEF01 Purse 1795956714945 (฿1.00)' }) with timeout 15000ms
+      - waiting for locator('#primaryAccountSelect').locator('option').filter({ hasText: 'DEF01 Purse 1795956714945 (฿1.00)' })
+        33 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      28 |
+      29 |   const updated = `${name} (${thb(wallet.balance + 100)})`
+    > 30 |   await expect(select.locator('option', { hasText: updated })).toHaveCount(1)
+         |                                                                ^
+      31 |
+      32 |   await page.getByRole('button', { name: 'Receive another payment' }).click()
+      33 |   await expect(select.locator('option', { hasText: updated })).toHaveCount(1)
+        at C:\Users\akemi\OneDrive\Desktop\CPE334_Duo_pj\e2e\def01-receive-balance.spec.ts:30:64
+
+    Error Context: test-results\def01-receive-balance-TEST-f3e6b-ed-balance-without-a-reload-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\def01-receive-balance-TEST-f3e6b-ed-balance-without-a-reload-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\def01-receive-balance-TEST-f3e6b-ed-balance-without-a-reload-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › e2e\def01-receive-balance.spec.ts:8:1 › TEST-F04-08 after Save the Receiving account select shows the updated balance without a reload 
+exit 1

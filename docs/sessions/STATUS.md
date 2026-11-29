@@ -59,6 +59,12 @@
 - Decisions: none for our product. Defect severities (001/004 Major, 002/003 Minor) proposed by Claude, confirmed by Sxr1n and Leviathan-c137 on 2026-11-29
 - Open issues: defect report sent to the partner on Discord by Leviathan-c137 (2026-11-29 ~16:53), awaiting their reply; ask the partner for the deployed commit/revision (their `/health` has no version; their `main` `958e3af` is after tag `v1.0.0-sprint1` `8fe4ee8`) and who created ticket #1 before our run; re-test after their fixes; §5 acceptance decision; Part A (their UAT of us) still pending
 - Next session: partner re-test → Lab 6 report and D2 Lab 6 rows → PDFs with student IDs
+### 2026-11-29 — Lab 7 PDF (submission state) — Claude + Sxr1n
+- Done: #88 merged (approved by Leviathan-c137 on `45f6f40`, CI 6/6) → staging `2e98a0b`; Lab 7 D.4b status after `v0.3.0-rc1` (DEF-01 released, DEF-02 closed, resolved debt, UAT pending); cover notes the live service now runs `v0.3.0-rc1`; AI-use row in Part D
+- Evidence: `git diff v0.2.0-sprint2 v0.3.0-rc1 -- server/src client/src server/prisma` = `ReceiveMoneyPage.tsx` + removed `e2e-void.ts` (CHG-01 unchanged); test build `Lab7-CHG01.pdf` 40 pages = cover 1 + [11, 21, 3, 4], cover shows deployed `a56ebe5`
+- Decisions: none new
+- Open issues: both students confirm D.3 → remove "DRAFT"; build with `STUDENT_IDS` and submit; Lab 6 UAT and D2 Lab 6 rows
+- Next session: Lab 6 partner UAT → Lab 6 / D2 PDFs
 ### 2026-11-28 — D2-RC fill D2 items that needed the candidate — Claude + Sxr1n
 - Done: UAT cases v0.6 (#87, deployed revision added); D2 Part A.1 (TEST-F06-07 on the candidate), A.2 (register summary by source), B.2 (F-11 and F-12 demonstrations, 8 captioned screenshots), C.2 (F-15 test excerpt, run and screenshot), C.3 updated, Part E.1–E.6; DEF-02 registered (Lab 5 seed defect, found 2026-11-07 and fixed before D1, missing from the register)
 - Evidence: `evidence/d2/A1-critical-journey-rc1.txt` (1 passed), `C2-f15-rc1.txt` (5 passed), `E3-cross-feature-rc1.txt` (8 passed, 21 filtered by `-t`), `B2-C2-screenshots-run.txt` (screen values read by the script); all on staging `bd49b09`, application code identical to `a56ebe5`; screenshots in `submission/d2/img/` from local dev servers (temporary Playwright script, not committed); test build D2 93 pages = cover 1 + [2, 37, 15, 30, 8]

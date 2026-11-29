@@ -148,3 +148,20 @@ The snapshot above is kept unchanged. After it was taken:
 - known items are non-blocking: the minor display issue (DEF-01 to register) and the pending partner UAT re-test (owner: both, Lab 6).
 
 This verdict covers only the maintained Sprint 1 scope, not the whole three-sprint product. F-08 AC-F08-07 is still open.
+
+## D.4b Status at submission (after `v0.3.0-rc1`, 2026-11-28)
+
+D.1 and D.4 above are kept as they were. After D.4:
+- PR #85 released staging to `main` as `a56ebe5`, tagged `v0.3.0-rc1`. Deploy demo run 46158159954 deployed revision `s87ce2df5-00007-lk8`: smoke 4/4, `/api/health` = `a56ebe5…`.
+- The CHG-01 code is unchanged in that release. `git diff v0.2.0-sprint2 v0.3.0-rc1 -- server/src client/src server/prisma` touches only `ReceiveMoneyPage.tsx` (DEF-01) and removes `server/prisma/e2e-void.ts`.
+
+| Item | Status at submission |
+|---|---|
+| Deployed version | `v0.3.0-rc1` = `a56ebe5` (includes CHG-01 as released in `v0.2.0-sprint2`) |
+| Automated tests | `evidence/d2/release-v0.3.0-rc1.txt` on `d9fa4c8`: server 34 files / 140 passed, client 1 passed, E2E 20 passed, Docker build OK; 0 failed, 0 skipped |
+| Post-deploy checks | `evidence/d2/post-deploy-v0.3.0-rc1.txt`: the same 11 checks, **11/11 PASS** on the new revision (CHG-01 PD-02..06, preserved paths PD-07..11) |
+| Defects | **DEF-01** (Receive page stale balance, minor) registered as Issue #81, red `85d87d1` → green `5fa7f24`, released in `v0.3.0-rc1`; status FIXED, re-test by the Lab 6 partner pending. **DEF-02** (Lab 5 seed reset user status, fixed in `v0.1.0-sprint1`) CLOSED |
+| Technical debt (D.2) | Resolved: `e2e-void.ts` (TEST-F14-03 now uses the F-11 void API) and the F-11 BR-18 re-validation (AC-F11-12, TEST-F11-12 PASS). F-08 AC-F08-07 (TEST-NFR05-01) is now PASS. The other D.2 items are still open |
+| Selected user tests | Lab 6 partner UAT (team วอดส์) on `v0.3.0-rc1`: **not executed at the time this PDF was built** |
+
+**Verdict at submission: READY** for the maintained Sprint 1 scope, with the same reasons as D.4. The partner UAT and the DEF-01 re-test are the remaining non-blocking items (owner: both, Lab 6).
