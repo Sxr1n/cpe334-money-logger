@@ -66,7 +66,7 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | Expected | Public Service Board with Counter A status OPEN (their UAT-01 step 1, §1.1 "Unauthenticated live display") |
 | Actual | Only the Sign In form; no board. `GET /api/board` answers 200 without a session, so the data exists but no page shows it |
 | Severity and user impact | Major (proposed) — a Sprint 1 in-scope feature is not reachable for its intended user |
-| Evidence | screenshot of `/` signed out (to be retaken with the address bar) |
+| Evidence | E-B-01-public-root-signed-out (`submission/lab6/img/E-B-01-public-root-signed-out.jpg`, 16:46: page shows only the Sign In form; at the same time `GET /api/auth/me` → 401, `GET /api/board` → 200 with both counters). The capture tool shows the page only, not the address bar |
 
 ### DEF-P-02 Operator dashboard has no waiting count
 | Field | Value |
