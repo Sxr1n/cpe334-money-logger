@@ -121,7 +121,7 @@ Staging is healthy (15 PRs merged, 43/44 CI runs green, 146 tests pass on the CH
 | Docker image includes dev dependencies | Larger image, slower deploy | Low | Prune in the Dockerfile before Final |
 | Repository working copy lives in OneDrive | OneDrive zeroed `.git` files on 2026-11-26 (recovered from origin) | High (process) | Sxr1n moves the clone out of OneDrive before the release |
 
-## D.3 Retrospective (DRAFT, both students confirm before submission)
+## D.3 Retrospective (confirmed by both students, 2026-11-29)
 
 - **What helped:** Contract-first plus the required CI check. Run 45667938623 blocked a broken F-09 E2E before merge, and CHG-01 went contract-review (#73) → red `f8a9b70` → green `1660d08` in one day with no regression.
 - **What hurt:** Work piled up on staging. Sprint 2 features F-09–F-11 started late (24–27 Nov), and nothing reached `main` for a week (M-2, M-5), so the CHG-01 deploy and the partner UAT are squeezed into the deadline day.

@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-11-29 — Submission confirmations — Claude + Sxr1n
+- Done: #91 merged (`fb42a82`); Lab 6 credential channel (Discord DM, 2026-11-28 23:44) and contributions; Lab 7 retrospective marked confirmed; D2 C.3 plan and DEF-02 severity (major) confirmed by both students
+- Evidence: confirmations given by Sxr1n for both students on 2026-11-29
+- Decisions: none new
+- Open issues: UAT-05 step 6 (partner); partner answer on the #92 report run; build and submit Lab 6 / Lab 7 / D2 PDFs with IDs; move the repo out of OneDrive
+- Next session: Final (13 Dec) planning
 ### 2026-11-29 — Lab 6 Part D controlled exercise DEF-03 — Claude + Sxr1n
 - Done: #90 merged (`67b880a`); exercise `98efb05` (DEF-01 fix removed on `exercise/lab6-controlled`) deployed by Sxr1n as no-traffic revision `s87ce2df5-00008-yon` (tag `uat2`); partner Issue #92 → DEF-03 (triage comment); RED/GREEN; PR #93 approved by Leviathan-c137, CI run 46264866431, merged `e855c57`; corrected `4769ba2` as `s87ce2df5-00009-jow`; partner re-test PASS 20:20, #92 closed; Lab 6 Part D, version table, limitations; DEF-03 in the register; D2 A.2 row; Lab 7 D.4b UAT row
 - Evidence: `evidence/lab6/DEF03-red.txt` (TEST-F04-08 1 failed on `98efb05`), `DEF03-green.txt` (server 34 files / 140, client 1 + build, E2E 20; 0 failed, 0 skipped); `/api/health` checks: `uat2` = `98efb05` then `4769ba2`, live = `a56ebe5` throughout

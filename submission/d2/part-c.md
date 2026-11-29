@@ -35,7 +35,7 @@ The workflow chosen for the candidate (D-16) is F-15: a user sees their spending
 The E2E test TEST-F15-06 (`e2e/f15-reports.spec.ts`) checks the same page. It passed in the candidate regression run (Part E.2).
 
 ## C.3 Remaining-work plan to 13 December
-Plan proposed on 2026-11-28; the dates fit around the exam period.
+Plan proposed on 2026-11-28 and confirmed by both students on 2026-11-29; the dates fit around the exam period.
 
 | Feature or defect | Current status | Remaining action | Owner and target |
 |---|---|---|---|

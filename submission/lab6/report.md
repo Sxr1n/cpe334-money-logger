@@ -35,7 +35,7 @@
 
 # Part A — UAT preparation and handoff (we are the Product Team)
 
-Credentials were sent privately to the UAT Team through ⟨TODO: channel⟩ on ⟨date⟩; this PDF names only account labels and roles.
+Credentials were sent privately to the UAT Team through a Discord direct message on 2026-11-28 at 23:44 (UTC+7); this PDF names only account labels and roles.
 
 <!-- include: docs/uat/sprint-1-uat-cases.md -->
 
@@ -150,9 +150,9 @@ Data check by the Product Team: alice's History on the live URL (same database) 
 ## Contributions
 | Task | Sxr1n | Leviathan-c137 |
 |---|---|---|
-| UAT cases and handoff | drafted cases (with Claude), local rehearsal | review of expected values ⟨TODO⟩ |
-| Testing the partner | ⟨⟩ | ⟨⟩ |
-| Triage / fixes | ⟨⟩ | ⟨⟩ |
+| UAT cases and handoff | drafted the cases (with Claude), local rehearsal, reviewed every expected value, sent the handoff and credentials | reviewed and approved the UAT case PRs (#84, #87) |
+| Testing the partner | tested the partner's release (Part B) | tested the partner's release (Part B); sent the defect report on Discord |
+| Triage / fixes | chose and ran the controlled exercise: both `uat2` deploys, data check of the re-test | triage of the outgoing defect severities with Sxr1n; reviewed and approved PR #93 (DEF-03) |
 
 ## AI use
 Claude Code helped with the following:
