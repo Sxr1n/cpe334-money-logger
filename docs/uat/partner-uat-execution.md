@@ -59,6 +59,10 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 
 Severities were proposed by Claude and **confirmed by Sxr1n and Leviathan-c137 on 2026-11-29 (Discord call)**, using the definitions in the partner's plan §4. Sent to the partner as DEFECT-001..004 in `TH-018_P9-UAT-defect-report.pdf` (source `submission/lab6/partner-defect-report.md`).
 
+| Sent | How | By | Partner response |
+|---|---|---|---|
+| 2026-11-29 ~16:53 (Bangkok) | Discord message to the Product Team, PDF attached | Leviathan-c137 | ⟨pending⟩ |
+
 ### DEF-P-01 Public board not shown to signed-out visitors
 | Field | Value |
 |---|---|
