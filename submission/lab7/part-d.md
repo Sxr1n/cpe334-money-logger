@@ -11,7 +11,7 @@
 | Release `v0.2.0-sprint2` (#77) and deploy | Release PR, tag, deploy follow-up, post-deploy checks run on the live service | Release review and approval |
 | Metrics, readiness, retrospective | Collected and drafted | Confirms the retrospective |
 
-Pair work: the retrospective answers (D.3) are a draft until both students confirm them.
+Pair work: both students confirmed the retrospective answers (D.3) on 2026-11-29.
 
 ## D.6 AI-use declaration
 

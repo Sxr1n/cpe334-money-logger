@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-11-29 — Submission confirmations — Claude + Sxr1n
+- Done: #91 merged (`fb42a82`); Lab 6 credential channel (Discord DM, 2026-11-28 23:44) and contributions; Lab 7 retrospective marked confirmed; D2 C.3 plan and DEF-02 severity (major) confirmed by both students
+- Evidence: confirmations given by Sxr1n for both students on 2026-11-29
+- Decisions: none new
+- Open issues: UAT-05 step 6 (partner); partner answer on the #92 report run; build and submit Lab 6 / Lab 7 / D2 PDFs with IDs; move the repo out of OneDrive
+- Next session: Final (13 Dec) planning
 ### 2026-11-29 — Lab 6 Part D controlled exercise DEF-03 — Claude + Sxr1n
 - Done: #90 merged (`67b880a`); exercise `98efb05` (DEF-01 fix removed on `exercise/lab6-controlled`) deployed by Sxr1n as no-traffic revision `s87ce2df5-00008-yon` (tag `uat2`); partner Issue #92 → DEF-03 (triage comment); RED/GREEN; PR #93 approved by Leviathan-c137, CI run 46264866431, merged `e855c57`; corrected `4769ba2` as `s87ce2df5-00009-jow`; partner re-test PASS 20:20, #92 closed; Lab 6 Part D, version table, limitations; DEF-03 in the register; D2 A.2 row; Lab 7 D.4b UAT row
 - Evidence: `evidence/lab6/DEF03-red.txt` (TEST-F04-08 1 failed on `98efb05`), `DEF03-green.txt` (server 34 files / 140, client 1 + build, E2E 20; 0 failed, 0 skipped); `/api/health` checks: `uat2` = `98efb05` then `4769ba2`, live = `a56ebe5` throughout
@@ -63,7 +69,8 @@
 - Done: #89 merged (approved by Leviathan-c137, CI 6/6) → staging `ebd7a60`; ran the partner's UAT-01–04 on https://s4ea94b90-4d7hbszvwq-as.a.run.app (16:08–16:35 Bangkok) and extra cases X-01–X-06; results, evidence log and draft defects DEF-P-01..04 in `docs/uat/partner-uat-execution.md`
 - Evidence: UAT-01 FAIL (no public board at `/`; no waiting count on the operator page; IN_SERVICE shown ~8.7 s after the call, page polls every 4 s), UAT-02 PASS (400 DUPLICATE_TICKET), UAT-03 PASS (403 ×4, board unchanged), UAT-04 PASS; X-01 BR-02 PASS, X-02 BR-03 PASS, X-03 cancel PASS, X-04 logout 401 PASS, X-05 sign-in form keeps the previous password after logout (FAIL → DEF-P-04, reproduced in Chrome and Edge); screenshots `submission/lab6/img/E-B-*`
 - Decisions: none for our product. Defect severities (001/004 Major, 002/003 Minor) proposed by Claude, confirmed by Sxr1n and Leviathan-c137 on 2026-11-29
-- Open issues: defect report sent to the partner on Discord by Leviathan-c137 (2026-11-29 ~16:53), awaiting their reply; ask the partner for the deployed commit/revision (their `/health` has no version; their `main` `958e3af` is after tag `v1.0.0-sprint1` `8fe4ee8`) and who created ticket #1 before our run; re-test after their fixes; §5 acceptance decision; Part A (their UAT of us) still pending
+- Re-test: partner fixed all four (PR #27/#28 → `fd43971`); re-test 20:34–20:40: DEF-P-01/03/04 PASS, DEF-P-02 PASS with limitation (count not refreshed after actions); decision **Accepted with documented minor limitations** (both testers), sign-off sent ~20:46
+- Open issues: UAT-02–04 not re-run on `fd43971`; partner Cloud Run revision not supplied; ask the partner for the deployed commit/revision (their `/health` has no version; their `main` `958e3af` is after tag `v1.0.0-sprint1` `8fe4ee8`) and who created ticket #1 before our run; re-test after their fixes; §5 acceptance decision; Part A (their UAT of us) still pending
 - Next session: partner re-test → Lab 6 report and D2 Lab 6 rows → PDFs with student IDs
 ### 2026-11-29 — Lab 7 PDF (submission state) — Claude + Sxr1n
 - Done: #88 merged (approved by Leviathan-c137 on `45f6f40`, CI 6/6) → staging `2e98a0b`; Lab 7 D.4b status after `v0.3.0-rc1` (DEF-01 released, DEF-02 closed, resolved debt, UAT pending); cover notes the live service now runs `v0.3.0-rc1`; AI-use row in Part D
