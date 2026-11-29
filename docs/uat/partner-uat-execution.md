@@ -8,11 +8,11 @@ We are the **UAT Team** here. Fill this file while testing; never copy the partn
 | Product Team | วอดส์ (TH-018_P9) — {{PARTNER_A}}, {{PARTNER_B}} (names and IDs filled at PDF build time, not committed) · GitHub `Patitta-23` (repository owner) · Queue and Service Management System |
 | Their repository | https://github.com/Patitta-23/TH-018_P9 |
 | Sprint 1 release tag / commit | `v1.0.0-sprint1` / `8fe4ee82b32b0d39e654d2cb876ae668f4de0fbc` (from their tag list). Their `main` is at `958e3af` (2026-11-29 04:31 UTC), after the tag |
-| Deployed URL and revision | https://s4ea94b90-4d7hbszvwq-as.a.run.app · `/health` returns `{"status":"ok","database":"connected"}` with **no version**, so the running commit could not be confirmed; their plan states `8fe4ee8` and the Cloud Run revision is left blank |
+| Deployed URL and revision | https://s4ea94b90-4d7hbszvwq-as.a.run.app · `/health` returns `{"status":"ok","database":"connected"}` with **no version**. Initial session: the Product Team stated afterwards that it ran `958e3af` (their `main`, not the `v1.0.0-sprint1` tag). Re-test: their release `fd43971` (PR #28, merged 2026-11-29 13:14 UTC); the page bundle changed from `index-D4XBJ85u.js` to `index-CJ7q89lU.js` and contains the fixed code (`waitingCount`, "Waiting in queue"); Cloud Run revision not supplied |
 | Their UAT case document | `docs/labs/lab-06/uat-plan.md` on branch `docs/lab6-uat-plan` (read 2026-11-29) |
 | Accounts received (labels and roles only, no passwords) | Customer A — CUSTOMER; Customer B — CUSTOMER; Operator 1 — OPERATOR (Counter A); Operator 2 — OPERATOR (Counter B) |
 | Testers (both must take part) | Sxr1n (นายศารินทร์ ไชยารัตน์) executed the cases (signed in to each account; Claude drove the browser and recorded results). Leviathan-c137 (นายตันติยวัตร จันทร์ศิริ) joined the session on a Discord call, supported the run and handled communication with the Product Team |
-| Sessions | initial 2026-11-29 16:08–16:30 (Bangkok) · re-test ⟨after their fixes⟩ |
+| Sessions | initial 2026-11-29 16:08–16:46 (Bangkok) · re-test 2026-11-29 20:34–20:40 (Bangkok) |
 
 Version note: the running version cannot be read from the application. Every row below says "deployed (unverified, plan says `8fe4ee8`)".
 
@@ -61,7 +61,7 @@ Severities were proposed by Claude and **confirmed by Sxr1n and Leviathan-c137 o
 
 | Sent | How | By | Partner response |
 |---|---|---|---|
-| 2026-11-29 ~16:53 (Bangkok) | Discord message to the Product Team, PDF attached | Leviathan-c137 | ⟨pending⟩ |
+| 2026-11-29 ~16:53 (Bangkok) | Discord message to the Product Team, PDF attached | Leviathan-c137 | Discord reply (before 20:34): all four accepted and fixed with red → green tests (68/68 in CI); fix PR #27 (approved by a Product Team member), release PR #28 → `main` `fd43971`, deployed. Ticket #1 of Customer A was created by the Product Team. Initial session ran `958e3af` |
 
 ### DEF-P-01 Public board not shown to signed-out visitors
 | Field | Value |
@@ -110,5 +110,12 @@ Notes for their plan (not product defects): the API field is `counter_id`, not `
 ## 5 Re-test and acceptance decision (filled after their fix)
 | Defect | Fixed version | Re-test tester | Date/time | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|
+| DEF-P-01 | `fd43971` | Sxr1n (Claude in Chrome) | 2026-11-29 20:34 | Signed out (`/api/auth/me` → 401), `/` shows "Public Queue Board" with Counter A OPEN #3 and Counter B CLOSED #0 next to the Sign In form | PASS | `submission/lab6/img/R-01-public-board-signed-out.jpg` |
+| DEF-P-02 | `fd43971` | Sxr1n (Operator 1 in Edge) | 2026-11-29 20:36–20:39 | With #4 and #5 waiting, the dashboard shows "Waiting in queue 2". After Call Next twice the page still showed 2 (and "Now serving #5"); after a reload it showed 0, matching the server. The count is right but is not refreshed after the operator's own actions (limitation, Minor) | PASS with limitation | `R-02-operator-after-calls.png`, `R-02-operator-after-reload.png` |
+| DEF-P-03 | `fd43971` | Sxr1n (Customer B in Chrome, Operator 1 in Edge) | 2026-11-29 20:35–20:37 | Poll interval measured 2,076–2,096 ms (was 4,000 ms; the partner's note says 3,000 → 2,000). #5 set IN_SERVICE by the server at 13:37:10.558Z; Customer B page showed IN_SERVICE at 13:37:12.929Z = **2.4 s** (target ≤ 3 s), with the Chrome window covered (`visibilityState` hidden) | PASS | `R-03-customer-in-service.jpg` |
+| DEF-P-04 | `fd43971` | Sxr1n (Customer B in Chrome) | 2026-11-29 20:37 | Signed in through the form, Logout without reloading (one navigation entry since the page opened): both fields empty; `/api/auth/me` → 401 | PASS | `R-04-form-empty-after-logout.jpg` |
 
-**Final Sprint 1 decision for TH-018_P9, release ⟨SHA⟩:** ⟨pending re-test⟩ — decided by ⟨both testers⟩ on ⟨date⟩.
+Regression of UAT-02–04 on `fd43971` was not re-run; the re-test exercised join (UAT-01/02 path), call/serve and logout only.
+
+
+**Final Sprint 1 decision for TH-018_P9, release `fd43971`:** ⟨PROPOSED — Accepted with documented minor limitations: (1) the operator's waiting count is not refreshed after Call Next/Mark as Served until reload; (2) `/health` shows no version — to be confirmed by both testers⟩ — decided by ⟨Sxr1n and Leviathan-c137⟩ on 2026-11-29.
