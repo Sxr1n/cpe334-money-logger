@@ -104,11 +104,13 @@ Each USER starts with seven synthetic accounts and no money: Bank (Cash), Credit
 ## 4 Result record (filled in by the UAT Team)
 | Case | Tester (name, team) | Date/time | Version (`/api/health`) | Actual result (what you saw) | PASS / FAIL / BLOCKED | Evidence ID |
 |---|---|---|---|---|---|---|
-| UAT-01 | | | | | | |
-| UAT-02 | | | | | | |
-| UAT-03 | | | | | | |
-| UAT-04 | | | | | | |
-| UAT-05 | | | | | | |
+| UAT-01 | P.D., TH-018_P9 | 2026-11-29 (time not recorded) | `a56ebe5`, revision `s87ce2df5-00007-lk8` | Income ฿30,000 and expense ฿1,200 recorded; Overview Cash ฿33,800.00, Net ฿28,800.00. Step 3: right after Save the Receiving list showed **Bank (฿35,000.00)** without a reload (DEF-01 re-test, gap report §4) | PASS | FIG-PARTNER-01; gap report §4 |
+| UAT-02 | N.K., TH-018_P9 | 2026-11-29; step 4 ~19:25 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | ฿33,800.01 rejected ("Not enough money in Bank (balance ฿33,800.00)"); ฿0.01 card repayment rejected ("More than the outstanding debt ฿0.00"). Step 4: Overview still Cash ฿33,800.00, Income ฿30,000.00, Expense ฿1,200.00, Net ฿28,800.00; History still 3 rows | PASS | FIG-PARTNER-02, -03; gap report GAP-02 |
+| UAT-03 | P.D., TH-018_P9 (steps 1–3: TH-018_P9, tester not named in the gap report) | 2026-11-29; steps 1–3 ~19:15 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | bob's ฿100.00 receipt saved; alice opening its URL saw "Not found."; alice's History 3 rows, Bank ฿33,800.00, no bob data. alice at `/admin/users`: "Not found."; admin on a financial page: "Not allowed." | PASS | FIG-PARTNER-04, -05; gap report GAP-01 |
+| UAT-04 | N.K., TH-018_P9 | 2026-11-29 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | Same balances after a hard reload and after logging in again (Cash ฿33,800.00, Income ฿30,000.00, Expense ฿1,200.00, Net ฿28,800.00) | PASS | FIG-PARTNER-06 |
+| UAT-05 | P.D., TH-018_P9 | 2026-11-29 ~00:54–00:55 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | admin disabled bob → DISABLED; bob's open session went to the Login page; bob's log-in refused with "Invalid username or password." (password box emptied, "Required"); no Disable button on admin's own row. Step 5 (wrong password) not recorded separately. **Step 6 (Enable bob, Cash B + ฿100.00) not run** | PASS for steps 1–4 and 7; step 6 NOT RUN | FIG-PARTNER-07 to -10; gap report §3 note |
+
+Transcribed by the Product Team on 2026-11-29 from the UAT Team's two records: the sign-off record (initial run) and the gap report (supplementary run ~19:10–19:30 on the same revision). Both are attached to the Lab 6 PDF; they name the testers (P.D., N.K.) in full with student IDs, which are kept out of this public repository. No finding was reported and no `[UAT]` Issue was opened.
 
 Report every finding as a GitHub Issue in this repository (https://github.com/Sxr1n/cpe334-money-logger/issues/new) with a title starting `[UAT]` — the Product Team adds the `lab6` label — or in the shared handoff sheet, with: case/step, version, what you typed, expected, actual, screenshot.
 
@@ -121,3 +123,4 @@ Report every finding as a GitHub Issue in this repository (https://github.com/Sx
 | 0.4 | 2026-11-28 | Release under test is now a later main release (Sprint 1 + approved changes + Sprint 2–3). Listed the approved changes that touch Sprint 1 screens (D-10, CHG-01, DEF-01) and the visible out-of-scope functions; UAT-01 step 2 button text, step 3 updated account list, exact option names in the line lists; Issue title prefix instead of a label. Product Team rehearsal of all five cases on a local build of the candidate code (`6a46b12`): every expected result matched the screen. The rehearsal is not UAT evidence | Deployed release changed after v0.3 |
 | 0.5 | 2026-11-28 | Filled the release under test (`v0.3.0-rc1`, `a56ebe5`) and the URL after the deploy | D2-RC |
 | 0.6 | 2026-11-28 | Added the deployed Cloud Run revision to the release under test (Lab 6 handout §3.1 asks for tag/commit and deployed revision) | Lab 6 |
+| 0.7 | 2026-11-29 | §4 result record filled from the UAT Team's sign-off record and gap report (cases unchanged) | Lab 6 Part B results received |

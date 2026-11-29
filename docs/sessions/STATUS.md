@@ -44,9 +44,15 @@
 ## Open defects / changes (สรุป รายละเอียดอยู่ใน docs/changes.md)
 | ID | Summary | Severity | Status |
 |---|---|---|---|
-| DEF-01 | Receive money shows a stale balance after Save (#81) | minor | FIXED, not released |
+| DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-11-29 — Lab 6 Part A results: partner UAT of our product — Claude + Sxr1n
+- Done: UAT Team TH-018_P9 sign-off record + gap report received (2026-11-29) → UAT cases v0.7 §4 result record; DEF-01 CLOSED (partner re-test PASS); Lab 6 report header, Part C (no findings), acceptance record, limitations, appendix; D2 A.2 and E.6 rows; `build_report.py` appends gitignored PDFs (`<!-- append-pdf: -->`)
+- Evidence: partner PDFs kept out of git (student IDs) as `submission/lab6/appendix-partner-signoff.pdf`, `appendix-partner-gap-report.pdf`; test build of the Lab 6 PDF 20 pages incl. appendix
+- Decisions: testers named by initials in committed docs; full names/IDs only in the PDF
+- Open issues: UAT-05 step 6 not run by the partner; controlled defect exercise (§3.5, 0 findings) — TA not asked yet as far as the repo shows; Lab 6 credential channel/date, contributions; Lab 7 D.4b says UAT not executed (PR #90) → update
+- Next session: fill remaining Lab 6 TODOs → build Lab 6 / Lab 7 / D2 PDFs with IDs → submit
 ### 2026-11-29 — Lab 6 Part B: our UAT of the partner (TH-018_P9) — Claude + Sxr1n (+ Leviathan-c137 on Discord)
 - Done: #89 merged (approved by Leviathan-c137, CI 6/6) → staging `ebd7a60`; ran the partner's UAT-01–04 on https://s4ea94b90-4d7hbszvwq-as.a.run.app (16:08–16:35 Bangkok) and extra cases X-01–X-06; results, evidence log and draft defects DEF-P-01..04 in `docs/uat/partner-uat-execution.md`
 - Evidence: UAT-01 FAIL (no public board at `/`; no waiting count on the operator page; IN_SERVICE shown ~8.7 s after the call, page polls every 4 s), UAT-02 PASS (400 DUPLICATE_TICKET), UAT-03 PASS (403 ×4, board unchanged), UAT-04 PASS; X-01 BR-02 PASS, X-02 BR-03 PASS, X-03 cancel PASS, X-04 logout 401 PASS, X-05 sign-in form keeps the previous password after logout (FAIL → DEF-P-04, reproduced in Chrome and Edge); screenshots `submission/lab6/img/E-B-*`

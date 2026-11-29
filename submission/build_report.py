@@ -22,6 +22,8 @@ def main():
     src, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     ids = (os.environ.get('STUDENT_IDS', '').split(',') + ['', ''])[:2]
     text = src.read_text(encoding='utf-8')
+    # `<!-- append-pdf: path -->` attaches a PDF that must stay out of git (it holds student IDs).
+    appendix = [ROOT / p for p in re.findall(r'<!-- append-pdf: (\S+) -->', text)]
     # `<!-- include: docs/x.md -->` embeds a repo document, so the PDF shows the committed version.
     text = re.sub(r'<!-- include: (\S+) -->', lambda m: (ROOT / m.group(1)).read_text(encoding='utf-8'), text)
     text = text.replace('{{ID_A}}', ids[0].strip() or '(set STUDENT_IDS)').replace('{{ID_B}}', ids[1].strip() or '(set STUDENT_IDS)')
@@ -33,6 +35,13 @@ def main():
     d1.OUT.mkdir(parents=True, exist_ok=True)
     pdf = d1.print_pdf(d1.PAGE.format(title=src.stem, body=body), f'report-{src.parent.name}')
     out.write_bytes(pdf.read_bytes())
+    if appendix:
+        from pypdf import PdfWriter
+        writer = PdfWriter()
+        for part in [out, *appendix]:
+            writer.append(str(part))  # a missing appendix file raises, so the PDF is never built without it
+        with open(out, 'wb') as fh:
+            writer.write(fh)
     print(f'{out} ({d1.pages(out)} pages)')
 
 
