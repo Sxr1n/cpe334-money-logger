@@ -18,10 +18,10 @@
 ## Contents
 | Part | Title | Pages | Evidence IDs |
 |---|---|---|---|
-| A | UAT preparation and handoff (our product) | ⟨⟩ | UAT-01–UAT-05 |
-| B | Independent execution (partner's product) | ⟨⟩ | E-B-.. |
-| C | Defect reporting and triage | ⟨⟩ | DEF-03 (#92), outgoing reports |
-| D | Resolution and independent retest | ⟨⟩ | DEF-03 red/green, PR #93, `uat2` deploys, re-test |
+| A | UAT preparation and handoff (our product) | 1–3 | UAT-01–UAT-05 |
+| B | Independent execution (partner's product) | 4–6 | E-B-.. |
+| C | Defect reporting and triage | 7 | DEF-03 (#92), outgoing reports |
+| D | Resolution and independent retest | 7–9 (appendix 10–21) | DEF-03 red/green, PR #93, `uat2` deploys, re-test |
 
 ## Version table
 | Role | Version | Note |
