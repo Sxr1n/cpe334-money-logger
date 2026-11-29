@@ -20,9 +20,10 @@ The full register follows on the next pages (`docs/changes.md`). Summary by sour
 | Source | ID | Affected | Decision | Status / release | Re-test |
 |---|---|---|---|---|---|
 | Lab 5 (deployment work, L5-S1) | DEF-02 seed reset user status on restart | F-02 | accepted defect, major | CLOSED, fixed in `v0.1.0-sprint1` (PR #13) | developer re-test PASS (compose restart, before any UAT) |
-| Exploratory check on the live URL (21 Nov) | DEF-01 Receive page stale balance | F-04 (AC-F04-08) | accepted defect, minor | FIXED, released in `v0.3.0-rc1` (PR #82 → #85) | UAT partner re-test pending (UAT-01 step 3) |
+| Exploratory check on the live URL (21 Nov) | DEF-01 Receive page stale balance | F-04 (AC-F04-08) | accepted defect, minor | CLOSED, released in `v0.3.0-rc1` (PR #82 → #85) | UAT partner re-test PASS on `v0.3.0-rc1` (TH-018_P9, 2026-11-29, UAT-01 step 3) |
 | Lab 7 maintenance change | CHG-01 credit limit on LOAN_TAKEN | FR-28, BR-18, D-04; F-05, F-08, F-10, F-11 | approved by the team (no TA approval needed, instructor announcement) | released in `v0.2.0-sprint2`, deployed | post-deploy checks 11/11 PASS on `v0.2.0-sprint2` and on `v0.3.0-rc1` |
-| Lab 6 partner UAT | — | Sprint 1 scope | UAT of `v0.3.0-rc1` in progress | — | Findings are added to the register when received |
+| Lab 6 partner UAT (TH-018_P9, 2026-11-29) | none: 0 findings | Sprint 1 scope | **ACCEPTED** by the UAT Team | `v0.3.0-rc1` | UAT-01–04 PASS; UAT-05 PASS for steps 1–4 and 7, step 6 not run (`docs/uat/sprint-1-uat-cases.md` §4) |
+| Lab 6 controlled exercise (§3.5), Issue #92 by the UAT Team | DEF-03 Receive page stale balance (DEF-01 reintroduced on purpose on a no-traffic revision) | F-04 (AC-F04-08) | accepted defect; reporter Major, Product Team minor | CLOSED: red `2783419` → fix `34e35a7`, PR #93 → staging; corrected revision `s87ce2df5-00009-jow`; live release unchanged | UAT partner re-test PASS on `4769ba2` (2026-11-29) |
 
 Lab 5's other items were process demonstrations, not product findings: the failing-check demo (PR #42, closed unmerged), rollback and roll forward (C-05). The E2E cold-start timeout (PR #76) was a test-configuration fix and changed no product behaviour.
 

@@ -102,8 +102,8 @@ No real passwords or tokens appear in this document or the repository.
 **Known defects and open items**
 | Item | Status | Blocks `v1.0.0`? |
 |---|---|---|
-| DEF-01 Receive page stale balance | Fixed and released in `v0.3.0-rc1`; UAT partner re-test pending | Yes, until re-tested |
-| Lab 6 partner UAT of `v0.3.0-rc1` | In progress (handoff: `docs/uat/sprint-1-uat-cases.md` v0.6) | Yes: critical/major findings must be fixed and re-tested; minor ones fixed or accepted by the UAT team |
+| DEF-01 Receive page stale balance | CLOSED: re-tested PASS by the Lab 6 UAT Team on `v0.3.0-rc1` (2026-11-29) | No |
+| Lab 6 partner UAT of `v0.3.0-rc1` | ACCEPTED by TH-018_P9 on 2026-11-29, 0 findings (`docs/uat/sprint-1-uat-cases.md` §4). UAT-05 step 6 (re-enable bob) not run yet | No; step 6 is to be recorded by the UAT Team before Final |
 | F-01–F-16 status | TESTED (all AC PASS) | Become ACCEPTED after the final regression and UAT re-test |
 
 **Technical debt** (from the Lab 7 readiness review, `docs/labs/lab07/metrics-readiness.md` §D.2). Items resolved since then:
