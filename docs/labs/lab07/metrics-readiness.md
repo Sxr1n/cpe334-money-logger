@@ -162,6 +162,6 @@ D.1 and D.4 above are kept as they were. After D.4:
 | Post-deploy checks | `evidence/d2/post-deploy-v0.3.0-rc1.txt`: the same 11 checks, **11/11 PASS** on the new revision (CHG-01 PD-02..06, preserved paths PD-07..11) |
 | Defects | **DEF-01** (Receive page stale balance, minor) registered as Issue #81, red `85d87d1` → green `5fa7f24`, released in `v0.3.0-rc1`; status FIXED, re-test by the Lab 6 partner pending. **DEF-02** (Lab 5 seed reset user status, fixed in `v0.1.0-sprint1`) CLOSED |
 | Technical debt (D.2) | Resolved: `e2e-void.ts` (TEST-F14-03 now uses the F-11 void API) and the F-11 BR-18 re-validation (AC-F11-12, TEST-F11-12 PASS). F-08 AC-F08-07 (TEST-NFR05-01) is now PASS. The other D.2 items are still open |
-| Selected user tests | Lab 6 partner UAT (team วอดส์) on `v0.3.0-rc1`: **not executed at the time this PDF was built** |
+| Selected user tests | Lab 6 partner UAT (team วอดส์, TH-018_P9) on `v0.3.0-rc1`, 2026-11-29: **ACCEPTED**, 0 findings; DEF-01 re-test PASS (CLOSED). UAT-05 step 6 not run. Controlled exercise DEF-03 (Lab 6 §3.5) fixed and re-tested PASS on a no-traffic revision; live release unchanged |
 
-**Verdict at submission: READY** for the maintained Sprint 1 scope, with the same reasons as D.4. The partner UAT and the DEF-01 re-test are the remaining non-blocking items (owner: both, Lab 6).
+**Verdict at submission: READY** for the maintained Sprint 1 scope, with the same reasons as D.4. The partner UAT accepted the release and DEF-01 is CLOSED; only UAT-05 step 6 remains to be recorded by the partner (non-blocking).

@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-11-29 — Lab 6 Part D controlled exercise DEF-03 — Claude + Sxr1n
+- Done: #90 merged (`67b880a`); exercise `98efb05` (DEF-01 fix removed on `exercise/lab6-controlled`) deployed by Sxr1n as no-traffic revision `s87ce2df5-00008-yon` (tag `uat2`); partner Issue #92 → DEF-03 (triage comment); RED/GREEN; PR #93 approved by Leviathan-c137, CI run 46264866431, merged `e855c57`; corrected `4769ba2` as `s87ce2df5-00009-jow`; partner re-test PASS 20:20, #92 closed; Lab 6 Part D, version table, limitations; DEF-03 in the register; D2 A.2 row; Lab 7 D.4b UAT row
+- Evidence: `evidence/lab6/DEF03-red.txt` (TEST-F04-08 1 failed on `98efb05`), `DEF03-green.txt` (server 34 files / 140, client 1 + build, E2E 20; 0 failed, 0 skipped); `/api/health` checks: `uat2` = `98efb05` then `4769ba2`, live = `a56ebe5` throughout
+- Decisions (Sxr1n, 2026-11-29): option B — controlled exercise run by the team without asking the TA first; isolated by a no-traffic tagged revision; no release to `main` (corrected code = `v0.3.0-rc1`)
+- Open issues: alice History has only one ฿100 receipt, so the run that produced #92 saved nothing (asked the partner on #92); UAT-05 step 6; Lab 6 credential channel/date and contributions; Lab 7 retrospective confirmation; build and submit the three PDFs
+- Next session: confirm the open items → build Lab 6 / Lab 7 / D2 PDFs with IDs → submit
 ### 2026-11-29 — Lab 6 Part A results: partner UAT of our product — Claude + Sxr1n
 - Done: UAT Team TH-018_P9 sign-off record + gap report received (2026-11-29) → UAT cases v0.7 §4 result record; DEF-01 CLOSED (partner re-test PASS); Lab 6 report header, Part C (no findings), acceptance record, limitations, appendix; D2 A.2 and E.6 rows; `build_report.py` appends gitignored PDFs (`<!-- append-pdf: -->`)
 - Evidence: partner PDFs kept out of git (student IDs) as `submission/lab6/appendix-partner-signoff.pdf`, `appendix-partner-gap-report.pdf`; test build of the Lab 6 PDF 20 pages incl. appendix
