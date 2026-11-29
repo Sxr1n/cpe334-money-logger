@@ -118,4 +118,4 @@ Notes for their plan (not product defects): the API field is `counter_id`, not `
 Regression of UAT-02–04 on `fd43971` was not re-run; the re-test exercised join (UAT-01/02 path), call/serve and logout only.
 
 
-**Final Sprint 1 decision for TH-018_P9, release `fd43971`:** ⟨PROPOSED — Accepted with documented minor limitations: (1) the operator's waiting count is not refreshed after Call Next/Mark as Served until reload; (2) `/health` shows no version — to be confirmed by both testers⟩ — decided by ⟨Sxr1n and Leviathan-c137⟩ on 2026-11-29.
+**Final Sprint 1 decision for TH-018_P9, release `fd43971`:** **Accepted with documented minor limitations** — (1) the operator's waiting count is not refreshed after Call Next / Mark as Served until the page is reloaded; (2) `/health` shows no version, so the running commit is taken from the Product Team's release note and the changed page bundle. All Major defects (DEF-P-01, DEF-P-04) are fixed and re-tested. Decided by Sxr1n and Leviathan-c137 on 2026-11-29 (decision proposed by Claude, confirmed by both testers); sign-off sent to the Product Team on Discord.
