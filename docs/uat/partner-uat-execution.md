@@ -55,7 +55,9 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | E-B-X05 | X-05 | Sign In form after Customer B logout | empty form | email still filled; password field non-empty (the capture tool greys out password fields, so the image does not show the dots — retake manually) | 16:26 | deployed | `submission/lab6/img/E-B-X05.png` |
 | E-B-X02 | X-02 | Call Next while #3 IN_SERVICE | rejected | "Current customer not yet served" | 16:29 | deployed | `submission/lab6/img/E-B-X02.jpg` |
 
-## 4 Outgoing defect reports (drafts — severity is a proposal; both testers confirm before sending)
+## 4 Outgoing defect reports
+
+Severities were proposed by Claude and **confirmed by Sxr1n and Leviathan-c137 on 2026-11-29 (Discord call)**, using the definitions in the partner's plan §4. Sent to the partner as DEFECT-001..004 in `TH-018_P9-UAT-defect-report.pdf` (source `submission/lab6/partner-defect-report.md`).
 
 ### DEF-P-01 Public board not shown to signed-out visitors
 | Field | Value |
@@ -65,7 +67,7 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | Steps to reproduce | 1. Signed out, open `/`. |
 | Expected | Public Service Board with Counter A status OPEN (their UAT-01 step 1, §1.1 "Unauthenticated live display") |
 | Actual | Only the Sign In form; no board. `GET /api/board` answers 200 without a session, so the data exists but no page shows it |
-| Severity and user impact | Major (proposed) — a Sprint 1 in-scope feature is not reachable for its intended user |
+| Severity and user impact | Major — a Sprint 1 in-scope feature is not reachable for its intended user |
 | Evidence | E-B-01-public-root-signed-out (`submission/lab6/img/E-B-01-public-root-signed-out.jpg`, 16:46: page shows only the Sign In form; at the same time `GET /api/auth/me` → 401, `GET /api/board` → 200 with both counters). The capture tool shows the page only, not the address bar |
 
 ### DEF-P-02 Operator dashboard has no waiting count
@@ -75,7 +77,7 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | Steps to reproduce | 1. Customer A joins Counter A. 2. Sign in as Operator 1. |
 | Expected | "waiting count is at least 1" |
 | Actual | Dashboard shows Status and Now serving only |
-| Severity and user impact | Minor (proposed) — the operator cannot see whether anyone is waiting before calling |
+| Severity and user impact | Minor — the operator cannot see whether anyone is waiting before calling |
 | Evidence | E-B-01-operator-no-waiting-count |
 
 ### DEF-P-03 Customer status update slower than 3 seconds
@@ -85,7 +87,7 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | Steps to reproduce | 1. Customer A WAITING on Counter A, dashboard open. 2. Operator 1 clicks Call Next Customer in another browser. 3. Time until the Customer A badge shows IN_SERVICE. |
 | Expected | IN_SERVICE within 3 seconds |
 | Actual | ~8.7 s measured; the page polls `/api/queues/my-ticket` every 4.0 s, so the 3 s target cannot be met even in a foreground tab. Our measuring tab was in the background, which may have slowed the browser's timers — the 4 s interval alone already exceeds 3 s |
-| Severity and user impact | Minor (proposed) — their own template lists "notification delay" as Minor |
+| Severity and user impact | Minor — their own template lists "notification delay" as Minor |
 | Evidence | E-B-01a |
 
 ### DEF-P-04 Sign-in form keeps the previous user's password after logout
@@ -96,7 +98,7 @@ Screenshots were taken by the browser tool and show the page only (no address ba
 | Condition found 16:3x | Not seen when the page was reloaded between sign-in and logout: Chrome (Operator 1, reloaded at 16:29) and the tester's Edge window both showed an empty form. All 4 failing observations had no reload in between. Clean reproduction by Sxr1n in Edge (second browser): sign in as Operator 1, Logout without reloading → email `operator1@test.com` and a filled password field (E-B-X05-edge). Reproduced in two browsers under the same condition. The tester never saved a password for this site in Edge, so browser autofill is ruled out |
 | Expected | Empty form after logout |
 | Actual | Email and password fields still hold the previous user's values; pressing Sign In logs that user back in |
-| Severity and user impact | Major (proposed) — on a shared counter or kiosk the next person can sign in as the previous operator |
+| Severity and user impact | Major — on a shared counter or kiosk the next person can sign in as the previous operator |
 | Evidence | E-B-X05-edge (`submission/lab6/img/E-B-X05-edge.png`, password shown as dots only); E-B-X05 (Chrome) |
 
 Notes for their plan (not product defects): the API field is `counter_id`, not `counterId`; the duplicate message says "for this queue", not "for this counter".
