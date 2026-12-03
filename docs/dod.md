@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Applies to | Every feature (F-xx), defect fix (DEF-xx), change (CHG-xx) and release |
-| Document version | 0.1 |
+| Document version | 0.2 |
 
 Completion is claimed only with evidence that points to a commit, a test name or a file in `evidence/`. A statement by an AI tool is not evidence.
 
@@ -31,8 +31,10 @@ Completion is claimed only with evidence that points to a commit, a test name or
 | R5 | README lets a fresh clone migrate, seed, run and test (NFR-11). | Fresh-clone check note with commit |
 | R6 | Known limitations, failed and skipped tests listed. | Release notes / PDF Part F |
 | R7 | From Lab 5 on: CI is green on the release commit and the deployed version shows the release tag. | CI run, `/api/health` version |
+| R8 | From Lab 6 on: another team re-runs the relevant UAT cases on the release; results record tester, version, expected and actual. Critical and major findings are fixed and re-tested; minor ones are fixed or accepted by the UAT team. | UAT result record, Issues, re-test comments |
 
 ## 3. Revision history
 | Ver | Date | Change | Reason/CHG |
 |---|---|---|---|
 | 0.1 | 2026-11-07 | Initial DoD | D1-S4 |
+| 0.2 | 2026-12-03 | R8 independent UAT re-test (Lab 6 practice; the Final handout §3.4 requires independent acceptance) | FN-T1 |

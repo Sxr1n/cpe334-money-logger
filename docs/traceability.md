@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Sources | `docs/srs.md` v0.2, `docs/features.md` v0.1 |
-| Document version | 0.24 |
+| Document version | 0.25 |
 | Tested release | `v0.2.0-sprint2` (`76aaabc`, deployed); results after it are per commit until `v0.3.0-rc1` |
 
 Sprint 1 AC and TEST IDs below are **planned**; their full text, STS rows and results live in the Sprint 1 contracts (`docs/sprints/sprint-1/`). Sprint 2–3 requirements are allocated to a feature and sprint; their AC/TEST are written with the sprint's contracts. Test results use `PASS / FAIL / SKIPPED / NOT RUN / INCOMPLETE` with the commit SHA.
@@ -69,8 +69,8 @@ A rule shared by several features is verified in Sprint 1 where it first applies
 ### 1.3 Non-functional requirements
 | REQ | Feature / responsibility | Sprint (establish / verify) | AC | TEST |
 |---|---|---|---|---|
-| NFR-01 | SR-01; F-01, F-02 | 1 / every sprint | AC-F01-05, AC-F02-06 | TEST-F01-05, TEST-F02-06 |
-| NFR-02 | SR-01; all user features | 1 / every sprint | AC-F02-04, AC-F02-05, AC-F03-05, AC-F04-05, AC-F05-07, AC-F06-06 | (same IDs as AC) |
+| NFR-01 | SR-01; F-01, F-02 (S1); F-07, F-08, F-11, F-12, F-13 (S2–3); F-15, F-16 (S3) | 1 / every sprint | AC-F01-05, AC-F02-06, AC-F07-07, AC-F08-05, AC-F11-08, AC-F12-06, AC-F13-04, AC-F15-05, AC-F16-05 | TEST-F01-05, TEST-F02-06, TEST-F07-07, TEST-F08-05, TEST-F11-08, TEST-F12-06, TEST-F13-04, TEST-F15-05, TEST-F16-05 |
+| NFR-02 | SR-01; all user features | 1 / every sprint | AC-F02-04, AC-F02-05, AC-F03-05, AC-F04-05, AC-F05-07, AC-F06-06, AC-F07-07, AC-F08-05, AC-F09-04, AC-F11-08, AC-F12-06, AC-F13-04, AC-F15-05, AC-F16-05 | TEST-F02-04, TEST-F02-05, TEST-F03-05, TEST-F04-05, TEST-F05-07, TEST-F06-06, TEST-F07-07, TEST-F08-05, TEST-F09-04, TEST-F11-08, TEST-F12-06, TEST-F13-04, TEST-F15-05, TEST-F16-05 |
 | NFR-03 | F-01 | 1 / 1 | AC-F01-06 | TEST-F01-06 |
 | NFR-04 | F-01 | 1 / 1 | AC-F01-04, AC-F01-07 | TEST-F01-04, TEST-F01-07 |
 | NFR-05 | SR-02 | 1 (integer satang) / 2 (1,000-transaction test) | AC-F05-01 (exact satang balances) | TEST-F05-01; Sprint 2: AC-F08-07 / TEST-NFR05-01 |
@@ -227,8 +227,9 @@ Short descriptions; full wording in `docs/sprints/sprint-3/` (v0.1, D2-S5). F-15
 | ~~Q-03~~ resolved as D-10 (SRS v0.5): editing allowed after transactions, rejected if the balance would go negative. | FR-10, F-08 | AC-F08-02, AC-F08-03. |
 | Q-02: administrator aggregate statistics — no requirement exists; current answer is "none". | — | Close as "no" unless the team adds an FR. |
 | Sprint 1 accepts only RECEIPT←INCOME and PAYMENT→EXPENSE/LOAN_TAKEN lines; other §4.2 line types return 422 until F-09/F-10 (decided D1-S4). | BR-03, FR-14–17 | Resolved by the Sprint 2 contracts: F-09 (CASH lines), F-10 (LOAN lines, full table, AC-F10-06). |
-| NFR-07 and NFR-09 cannot be verified before Lab 5 deployment/CI. | SR-03 | Verified in Sprint 2 (Lab 5 evidence). |
-| NFR-08 is verified only in Sprint 3. | SR-04 | Scripted measurement on the deployed RC. |
+| NFR-07, NFR-09 and NFR-11 are per-release checks (redeploy + retrieve, CI secret scan, fresh clone). | SR-03 | Lab 5 evidence for `v0.1.0-sprint1`; repeated on `v1.0.0` (TEST-NFR07-01, TEST-NFR09-01, TEST-NFR11-01) and recorded in the final matrix. |
+| **NFR-08 has not been measured yet** (5,000 transactions for one user, p95 ≤ 500 ms on the deployed environment). | SR-04 | TEST-NFR08-01: scripted measurement on the deployed `v1.0.0`; until then NOT RUN. |
+| TEST-F01-05 (401) and TEST-F02-04 (admin 403) list only Sprint 1 endpoints. | NFR-01, NFR-02 | Endpoints added in Sprints 2–3 are covered by each feature's own access AC; §4b maps every protected endpoint to its tests. |
 
 ## 4. Approved changes
 None yet. Changes approved by the TA are listed here with their CHG-ID (details in `docs/changes.md`).
@@ -236,6 +237,29 @@ None yet. Changes approved by the TA are listed here with their CHG-ID (details 
 | CHG | Summary | Affected REQ / F / AC | Approved | Version |
 |---|---|---|---|---|
 | CHG-01 | Optional credit limit on LOAN_TAKEN accounts (Lab 7) | FR-28, BR-18, D-04; F-05 (+ F-08, F-10, F-11 paths); AC-F05-09..16 | Team, 2026-11-27 (instructor: no TA approval needed for Lab 7) | `v0.2.0-sprint2` (`76aaabc`), deployed |
+
+## 4b. Access checks per protected endpoint
+Every protected endpoint (19; `/api/auth/login`, `/api/health` and `/api/ready` are public) with the tests that check it. "own" = the endpoint has no record id and its query is filtered by the session user.
+
+| Endpoint | No session → 401 | Wrong role → 403 | Another user's record → 404 / not shown |
+|---|---|---|---|
+| `GET /api/auth/me`, `POST /api/auth/logout` | TEST-F01-05 | — (any role) | — (own session) |
+| `GET /api/admin/users` | TEST-F01-05 | TEST-F02-05 (USER) | — (admin only) |
+| `PATCH /api/admin/users/:id` | TEST-F01-05 | TEST-F02-05 (USER) | — (admin only); own account: TEST-F02-03 |
+| `GET /api/accounts` | TEST-F01-05 | TEST-F02-04 (ADMIN) | TEST-F03-05 |
+| `POST /api/accounts` | TEST-F07-07 | TEST-F07-07 | own |
+| `PATCH /api/accounts/:id` (rename, archive, credit limit) | TEST-F07-07 | TEST-F07-07 | TEST-F07-07; credit limit: post-deploy PD-10, PD-11 |
+| `PUT /api/accounts/:id/opening-balance` | TEST-F01-05 | TEST-F02-04 | TEST-F03-05 |
+| `PATCH /api/accounts/:id/opening-balance` | TEST-F08-05 | TEST-F08-05 | TEST-F08-05 |
+| `POST /api/transactions` | TEST-F01-05 | TEST-F02-04 | TEST-F04-05, TEST-F05-07, TEST-F09-04 |
+| `GET /api/transactions` (history, filters) | TEST-F01-05, TEST-F12-06 | TEST-F02-04, TEST-F06-06, TEST-F12-06 | TEST-F06-06, TEST-F12-06 |
+| `GET /api/transactions/:id` | TEST-F01-05 | TEST-F02-04, TEST-F06-06 | TEST-F06-06 |
+| `PUT /api/transactions/:id` (edit) | TEST-F11-08 | TEST-F11-08 | TEST-F11-08 |
+| `POST /api/transactions/:id/void` | TEST-F11-08 | TEST-F11-08 | TEST-F11-08 |
+| `PUT /api/transactions/:id/favorite` | TEST-F13-04 | TEST-F13-04 | TEST-F13-04 |
+| `GET /api/overview`, `GET /api/summary` | TEST-F01-05 | TEST-F02-04, TEST-F06-06 | own |
+| `GET /api/reports/categories` | TEST-F15-05 | TEST-F15-05 | TEST-F15-05 (bob's spending not in alice's result) |
+| `GET /api/reports/monthly` | TEST-F16-05 | TEST-F16-05 | TEST-F16-05 |
 
 ## 5. Revision history
 | Ver | Date | Change | Reason/CHG |
@@ -264,3 +288,4 @@ None yet. Changes approved by the TA are listed here with their CHG-ID (details 
 | 0.22 | 2026-11-28 | CHG-01 released in `v0.2.0-sprint2` and deployed (post-deploy 11/11 PASS) | CHG-01 (Lab 7) |
 | 0.23 | 2026-11-28 | AC-F08-07 (NFR-05) PASS on `ced1120`; AC-F14-03 re-run on the F-11 void API | D2-RC |
 | 0.24 | 2026-11-28 | AC-F04-08 (DEF-01 regression) PASS on `5fa7f24`; header version and tested release brought up to date | DEF-01 / D2-RC |
+| 0.25 | 2026-12-03 | Final traceability: NFR-01/NFR-02 rows include the Sprint 2–3 access AC; §4b access checks per protected endpoint; coverage gaps updated (NFR-08 not measured yet; per-release NFR checks for `v1.0.0`) | FN-T1 |
