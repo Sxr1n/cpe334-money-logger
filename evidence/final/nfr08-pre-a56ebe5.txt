@@ -1,0 +1,13 @@
+# TEST-NFR08-01 pre-final run (not the final result): deployed v0.3.0-rc1 (a56ebe5), revision s87ce2df5-00007-lk8
+# Run by Sxr1n in Cloud Shell on 2026-12-05 15:01 UTC, script deploy/nfr08_measure.py at c945011, BOB_PASSWORD from Secret Manager (not printed)
+# Command: python3 deploy/nfr08_measure.py https://s87ce2df5-4d7hbszvwq-as.a.run.app 2>&1 | tee nfr08-pre-a56ebe5.txt
+# An earlier run at 6a6c15b stopped with "URLError: Temporary failure in name resolution" (Cloud Shell DNS) part-way through seeding;
+# its saved receipts are part of the 632 below. c945011 retries such errors.
+# Transcribed by Claude from Sxr1n's screenshot; the output text below is unchanged.
+NFR-08 measurement 2026-12-05 15:01:44 UTC against https://s87ce2df5-4d7hbszvwq-as.a.run.app, version a56ebe5112242ab3217f02b6ecea2c27defdccdd
+bob has 632 transactions; adding 4368 to reach 5000
+bob now has 5000 transactions
+PASS overview | 20 requests | p95 51 ms (target <= 500) | min 33, median 37, max 55 | all: 55, 39, 37, 35, 33, 36, 36, 39, 36, 39, 41, 51, 38, 36, 37, 36, 38, 36, 37, 36
+PASS history page 1 | 20 requests | p95 47 ms (target <= 500) | min 37, median 41, max 48 | all: 39, 48, 44, 42, 45, 46, 43, 44, 42, 38, 40, 40, 47, 39, 42, 39, 38, 37, 40, 41
+2/2 passed
+exit 0
