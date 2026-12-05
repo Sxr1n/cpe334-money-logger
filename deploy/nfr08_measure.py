@@ -58,8 +58,18 @@ print(f"bob has {page['total']} transactions; adding {need} to reach {TARGET}")
 today = (datetime.now(timezone.utc) + timedelta(hours=7)).strftime('%Y-%m-%d')  # Asia/Bangkok
 receipt = {'form': 'RECEIPT', 'primaryAccountId': ids['Bank'], 'date': today, 'total': 100,
            'lines': [{'accountId': ids['Salary'], 'amount': 100}], 'note': 'NFR-08 load'}
-with ThreadPoolExecutor(8) as pool:
-    codes = list(pool.map(lambda _: call('POST', '/api/transactions', receipt)[0], range(need)))
+def post_receipt(_):
+    # Cloud Shell DNS can fail for a moment under load (URLError); retry. A rare duplicate only adds one ฿1.00 receipt.
+    for attempt in range(5):
+        try:
+            return call('POST', '/api/transactions', receipt)[0]
+        except urllib.error.URLError:
+            time.sleep(2 * (attempt + 1))
+    return 'network error'
+
+
+with ThreadPoolExecutor(4) as pool:
+    codes = list(pool.map(post_receipt, range(need)))
 if any(c != 201 for c in codes):
     sys.exit(f'seeding failed: {sum(c != 201 for c in codes)} of {need} requests did not return 201')
 _, page = call('GET', '/api/transactions?page=1&pageSize=1')
