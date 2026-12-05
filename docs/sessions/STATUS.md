@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-12-05 — FN-U1 prep: NFR-08 script, final UAT cases — Claude + Sxr1n
+- Done: `deploy/nfr08_measure.py` (TEST-NFR08-01: tops bob up to 5,000 transactions with ฿1.00 receipts, idempotent; 1 warm-up + 20 timed requests each for `/api/overview` and history page 1; nearest-rank p95 vs 500 ms); `docs/uat/final-uat-cases.md` v0.1 (reuse plan for UAT-01–05, UAT-01 not re-runnable as written; new UAT-06–08 for Sprint 2–3 on a fresh "Wallet UAT" account)
+- Evidence: script run locally twice against the dev server (target 300): 294 added then 0 added, 2/2 PASS (local timings are not NFR-08 evidence); UAT-06–08 rehearsal on a local build of `a598ef3` (temporary Playwright script, not committed): 1 passed, every expected value matched
+- Decisions (Sxr1n, 2026-12-05): NFR-08 is measured with bob on the deployed `v1.0.0`
+- Open issues: PR #96 (FN-T1) and this PR need review; partner dates for the re-test; repo still in OneDrive
+- Next session: FN-Q1/FN-R1 — release `v1.0.0`, final run + matrix, NFR-07/08/09/11 on the deployed release
 ### 2026-11-29 — Submission confirmations — Claude + Sxr1n
 - Done: #91 merged (`fb42a82`); Lab 6 credential channel (Discord DM, 2026-11-28 23:44) and contributions; Lab 7 retrospective marked confirmed; D2 C.3 plan and DEF-02 severity (major) confirmed by both students
 - Evidence: confirmations given by Sxr1n for both students on 2026-11-29
