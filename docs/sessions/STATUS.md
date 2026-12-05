@@ -51,6 +51,7 @@
 - Done: `deploy/nfr08_measure.py` (TEST-NFR08-01: tops bob up to 5,000 transactions with ฿1.00 receipts, idempotent; 1 warm-up + 20 timed requests each for `/api/overview` and history page 1; nearest-rank p95 vs 500 ms); `docs/uat/final-uat-cases.md` v0.1 (reuse plan for UAT-01–05, UAT-01 not re-runnable as written; new UAT-06–08 for Sprint 2–3 on a fresh "Wallet UAT" account)
 - Evidence: script run locally twice against the dev server (target 300): 294 added then 0 added, 2/2 PASS (local timings are not NFR-08 evidence); UAT-06–08 rehearsal on a local build of `a598ef3` (temporary Playwright script, not committed): 1 passed, every expected value matched
 - Decisions (Sxr1n, 2026-12-05): NFR-08 is measured with bob on the deployed `v1.0.0`
+- Pre-final NFR-08 on the cloud (`a56ebe5`, Sxr1n, Cloud Shell, 2026-12-05 15:01 UTC): bob topped up 632 → 5,000; p95 overview 51 ms, history page 1 47 ms (target ≤ 500), 2/2 PASS → `evidence/final/nfr08-pre-a56ebe5.txt`. First attempt hit a Cloud Shell DNS error → retry added (`c945011`)
 - Open issues: PR #96 (FN-T1) and this PR need review; partner dates for the re-test; repo still in OneDrive
 - Next session: FN-Q1/FN-R1 — release `v1.0.0`, final run + matrix, NFR-07/08/09/11 on the deployed release
 ### 2026-11-29 — Submission confirmations — Claude + Sxr1n
