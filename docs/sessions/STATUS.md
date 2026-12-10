@@ -1,8 +1,8 @@
 # Project Status — อัปเดตทุกครั้งที่จบ session
 
 ## Current
-- Phase / next checkpoint: D1 submitted; Lab 5 submitted on LEB2 2026-11-22 (`lab5_sec131_Help_me.pdf`, team 59). **D2, Lab 6 and Lab 7 due 29 Nov 23:59**; Final 13 Dec
-- Next session: Lab 6 partner UAT + DEF-01 re-test · fill D2-RC items · Lab 7 and D2 PDFs · due 29 Nov 23:59
+- Phase / next checkpoint: D1, Lab 5, D2, Lab 6, Lab 7 submitted. **Final due 13 Dec 23:59** (exam period 1–11 Dec)
+- Next session: FN-Q1/FN-R1 release `v1.0.0`
 - Latest release on main: `v0.3.0-rc1` (commit `a56ebe5`, PR #85, 2026-11-28); previous `v0.2.0-sprint2` (`76aaabc`), `v0.1.0-sprint1` (`e1747cb`)
 - Active staging branch: `staging/sprint-2` (from `staging/sprint-1` `3fd73fe`; contracts PR #49 merged)
 - Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `a56ebe5` = `v0.3.0-rc1` (revision `s87ce2df5-00007-lk8`, Deploy demo run 46158159954)
@@ -54,6 +54,12 @@
 - Pre-final NFR-08 on the cloud (`a56ebe5`, Sxr1n, Cloud Shell, 2026-12-05 15:01 UTC): bob topped up 632 → 5,000; p95 overview 51 ms, history page 1 47 ms (target ≤ 500), 2/2 PASS → `evidence/final/nfr08-pre-a56ebe5.txt`. First attempt hit a Cloud Shell DNS error → retry added (`c945011`)
 - Open issues: PR #96 (FN-T1) and this PR need review; partner dates for the re-test; repo still in OneDrive
 - Next session: FN-Q1/FN-R1 — release `v1.0.0`, final run + matrix, NFR-07/08/09/11 on the deployed release
+### 2026-12-03 — FN-T1 final traceability, DoD review, debt register — Claude + Sxr1n
+- Done: #95 merged (`a598ef3`); `submission/final/trace_matrix.py` builds the REQ → final-result matrix from the JSON reports of one run (+ manual NFR checks); traceability v0.25 (NFR-01/02 include the Sprint 2–3 access AC, §4b access checks for all 19 protected endpoints, gaps updated); DoD v0.2 (R8 independent UAT); `docs/final/dod-review.md`; technical debt register TD-01..TD-07 in `docs/changes.md`
+- Evidence: dry run on `a598ef3` (scratchpad, not final evidence): server 140, client 1, E2E 20 passed, 0 failed/skipped; matrix: 53 requirements PASS, 4 NOT RUN (NFR-07/08/09/11 per-release checks); 120 TEST IDs match test titles both ways; GitHub API: 67/67 PRs merged to main/staging have a teammate approval
+- Decisions: none (NFR-08 measurement approach still open)
+- Open issues: **NFR-08 never measured**; UAT cases for Sprint 2–3 not drafted yet; partner reply about #92 and UAT-05 step 6; repo still in OneDrive
+- Next session: FN-U1 prep → FN-Q1/FN-R1
 ### 2026-11-29 — Submission confirmations — Claude + Sxr1n
 - Done: #91 merged (`fb42a82`); Lab 6 credential channel (Discord DM, 2026-11-28 23:44) and contributions; Lab 7 retrospective marked confirmed; D2 C.3 plan and DEF-02 severity (major) confirmed by both students
 - Evidence: confirmations given by Sxr1n for both students on 2026-11-29
