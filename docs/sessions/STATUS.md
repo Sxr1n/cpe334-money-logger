@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-12-10 — FN-Q1/FN-R1 release v1.0.0 (prep) — Claude + Sxr1n
+- Done: #96 and #97 approved by Leviathan-c137 and merged (#97 after merging staging in, STATUS/ai-use kept from both sides) → staging `dc3874a`; branch `release/v1.0.0`; final regression with JSON reports; verification matrix generated
+- Evidence: `evidence/final/release-v1.0.0.txt` on `dc3874a` (application code = `v0.3.0-rc1`): server tsc OK, 34 files / 140 passed; client 1 passed + build OK; E2E 20 passed; Docker build OK; 0 failed, 0 skipped. `docs/final/verification-matrix.md` from `evidence/final/run-dc3874a/`: 120 TEST IDs PASS, 53 requirements PASS, 4 NOT RUN (NFR-07/08/09/11, run on the deployed release)
+- Decisions: none new; no migration since `v0.2.0-sprint2`
+- Open issues: release PR needs approval → tag `v1.0.0` → deploy; then post-deploy checks, NFR-08 final, redeploy + retrieve (NFR-07), fresh clone (NFR-11), CI secret scan (NFR-09); UAT handoff to TH-018_P9
+- Next session: tag + deploy + cloud checks
 ### 2026-12-05 — FN-U1 prep: NFR-08 script, final UAT cases — Claude + Sxr1n
 - Done: `deploy/nfr08_measure.py` (TEST-NFR08-01: tops bob up to 5,000 transactions with ฿1.00 receipts, idempotent; 1 warm-up + 20 timed requests each for `/api/overview` and history page 1; nearest-rank p95 vs 500 ms); `docs/uat/final-uat-cases.md` v0.1 (reuse plan for UAT-01–05, UAT-01 not re-runnable as written; new UAT-06–08 for Sprint 2–3 on a fresh "Wallet UAT" account)
 - Evidence: script run locally twice against the dev server (target 300): 294 added then 0 added, 2/2 PASS (local timings are not NFR-08 evidence); UAT-06–08 rehearsal on a local build of `a598ef3` (temporary Playwright script, not committed): 1 passed, every expected value matched
