@@ -1,0 +1,43 @@
+# TEST-NFR11-01 fresh clone build and run (README 'Run with Docker'): clone, cp .env.example .env, fill values, docker compose build --no-cache + up, curl checks, down -v
+## 2026-12-11T20:40:38Z fresh clone of v1.0.0
+commit: 7358faa3e7b69e228e5b4454ad508f4b50ee3cf8
+tracked .env files: 0 (only .env.example is tracked)
+edited .env keys (values hidden): JWT_SECRET, SEED_ON_START=true, SEED_USER_PASSWORD, SEED_ADMIN_PASSWORD, APP_VERSION=<commit>
+$ docker compose build --no-cache app
+#22 resolving provenance for metadata file
+#22 DONE 0.1s
+ Image money-logger-app:7358faa3e7b69e228e5b4454ad508f4b50ee3cf8 Built 
+$ docker compose up -d
+ Container money-logger-postgres Waiting 
+ Container money-logger-postgres Healthy 
+ Container money-logger-app Starting 
+ Container money-logger-app Started 
+$ docker compose ps
+app running Up 11 seconds
+postgres running Up 17 seconds (healthy)
+$ docker compose logs app (migrate + seed lines)
+money-logger-app  | 4 migrations found in prisma/migrations
+money-logger-app  | Applying migration `20261106235656_init_users`
+money-logger-app  | Applying migration `20261112230000_init_accounts`
+money-logger-app  | Applying migration `20261113000000_init_transactions`
+money-logger-app  | Applying migration `20261128000000_add_credit_limit`
+money-logger-app  | The following migration(s) have been applied:
+money-logger-app  | migrations/
+money-logger-app  |     └─ migration.sql
+money-logger-app  |     └─ migration.sql
+money-logger-app  |     └─ migration.sql
+money-logger-app  |     └─ migration.sql
+money-logger-app  | All migrations have been successfully applied.
+money-logger-app  | Running seed command `tsx prisma/seed.ts` ...
+money-logger-app  | Seed complete: alice, bob (USER), admin (ADMIN)
+money-logger-app  | 🌱  The seed command has been executed.
+GET /api/health -> {"status":"ok","version":"7358faa3e7b69e228e5b4454ad508f4b50ee3cf8"}
+GET /api/ready -> {"status":"ready","db":"connected"}
+GET / -> 200 (React app)
+GET /api/accounts without login -> 401
+POST /api/auth/login alice (password from .env) -> 200
+GET /api/accounts as alice -> 200; accounts: "name":"Bank" "name":"Credit Card" "name":"Salary" "name":"Dining" "name":"Electricity" "name":"Groceries" "name":"Telecom" 
+$ docker compose down -v (cleanup)
+ Volume fresh-v1_money_logger_pgdata Removed 
+ Network fresh-v1_default Removed 
+(dev DB container recreated on its existing volume)
