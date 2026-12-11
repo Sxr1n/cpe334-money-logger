@@ -1,4 +1,4 @@
-> Every result in this part comes from the submitted release (cover page). Items marked **TO FILL** are completed after the `v1.0.0` deploy.
+> Screenshots and API dumps in A.2–A.3 were taken on a local build of tag `v1.0.0` (`7358faa`; the footer shows the API version) with a fresh seeded database, so the shared cloud data used by the UAT Team was not changed. The same release on the cloud passed the post-deploy checks, including the 401/403/404 cases (Part D.6). Script output with every request and response: `evidence/final/A-demo-run.txt` (excerpt in A.3).
 
 ## A.1 Product completion
 
@@ -28,21 +28,57 @@ Status becomes ACCEPTED for the features whose final UAT case passes (Part D.3).
 
 ## A.2 Program demonstrations on the final release
 
-**TO FILL** after the deploy: captioned screenshots from `v1.0.0`, each with feature/AC IDs, role, starting conditions, steps, expected and actual result and version. Planned journeys:
+Role: bob (USER). Starting conditions: seeded accounts, Bank opening balance ฿10,000.00 on 2026-12-01 (set through the API before the first screenshot), no transactions. Date of the run: 2026-12-12 (Asia/Bangkok). Version: `v1.0.0` (`7358faa`).
 
-1. **Cross-sprint journey (persistence)** — bob: new account (F-07), opening balance (F-08), transfer (F-09), payment (F-05), then sign out, sign in again and retrieve the saved transactions in History with a filter (F-12) and the Overview totals (F-06).
-2. **Rule rejection** — edit a payment so the paying CASH account would go below ฿0.00 (F-11, TEST-F11-04 / D-12, BR-07): 422 "Business rule violation." with the field message; balances unchanged.
-3. **Reports** — Category spending (F-15) and Monthly report (F-16) for the same period agree with the Overview income/expense totals (BR-06: transfers, loans and opening balances excluded).
+### Journey 1 — accounts, money movement and persistence (F-03, F-04, F-05, F-06, F-07, F-09, F-12)
+
+| Step | Feature / AC | Action | Expected | Actual |
+|---|---|---|---|---|
+| 1 | F-07 AC-F07-01, F-03 | Accounts → New account "Wallet" (Cash) → Set opening balance ฿500.00 | Wallet listed with ฿500.00 | as expected (Figure A-1) |
+| 2 | F-04 AC-F04-01 | Receive money: Bank ← Salary ฿30,000.00, note "Final demo salary" | "Saved"; Bank + ฿30,000.00 | as expected (Figure A-2) |
+| 3 | F-09 AC-F09-01 | Make a payment: Bank → Wallet ฿300.00 ("Transfer to my cash account") | Bank − 300, Wallet + 300, not income/expense | as expected (A-demo-run: Bank 3,970,000, Wallet 80,000 satang) |
+| 4 | F-05 AC-F05-01 | Make a payment from Wallet ฿650.00 split Dining ฿450.00 + Groceries ฿200.00 | lines balanced; Wallet − 650 | as expected (Figure A-3) |
+| 5 | F-01, F-06 AC-F06-02, AC-F06-03, BR-06 | Log out, log in again, Overview | Bank ฿39,700.00, Wallet ฿150.00, cash ฿39,850.00; month income ฿30,000.00, expense ฿650.00 (the transfer and the opening balances are not counted) | as expected (Figure A-4) |
+| 6 | F-12 AC-F12-04 | History, Text "final demo" | the 3 saved transactions | as expected (Figure A-5) |
+| 7 | persistence (backend) | `GET /api/transactions?q=final demo` and `GET /api/overview` in the new session | the stored rows and balances | as expected (A.3 dump) |
+
+![Figure A-1 — F-07: new CASH account Wallet with its opening balance ฿500.00](img/a2-01-accounts-new-wallet.png)
+
+![Figure A-2 — F-04: salary ฿30,000.00 received into Bank](img/a2-02-receive-salary.png)
+
+![Figure A-3 — F-05: payment from Wallet split into two EXPENSE lines, balanced before submit](img/a2-03-pay-split-form.png)
+
+![Figure A-4 — F-06 after logging out and in again: balances and this month's income/expense (transfer and opening balances excluded, BR-06)](img/a2-04-overview-after-relogin.png)
+
+![Figure A-5 — F-12 History filtered by text after logging in again](img/a2-05-history-filter-after-relogin.png)
+
+### Journey 2 — rule rejection (F-11, TEST-F11-04 / D-12, BR-07)
+
+Edit the ฿650.00 payment to ฿2,000.00 (Dining ฿1,800.00 + Groceries ฿200.00). Wallet would go from ฿150.00 to −฿1,200.00. Expected: rejected, nothing changed. Actual: "Business rule violation." and the field message "Wallet would go below ฿0.00 (−฿1,200.00)"; the entered values stay in the form (Figure A-6). The same edit through the API returns `422 RULE_VIOLATION`, and `GET /api/overview` is identical before and after (A.3 dump). The edit form shows Wallet as ฿800.00: its balance with this payment taken out, which is what the edit can use.
+
+![Figure A-6 — F-11 edit rejected by D-12 / BR-07](img/a2-06-edit-rejected.png)
+
+### Journey 3 — reports agree with the overview (F-15, F-16, BR-06)
+
+Category spending for December: Dining ฿450.00 (69.2%), Groceries ฿200.00 (30.8%), total ฿650.00. Monthly report for Dec 2026: income ฿30,000.00, expense ฿650.00, net ฿29,350.00, the same as the Overview. The ฿300.00 transfer appears in neither (Figure A-7).
+
+![Figure A-7 — F-15 Category spending and F-16 Monthly report](img/a2-07-reports.png)
 
 ## A.3 Backend access restrictions
 
-**TO FILL**: a screen dump of real API responses from the deployed release (`curl` with the session cookie):
+Real API responses from the same run (no session, admin and bob; alice owns transaction 4). A hidden menu is not the protection: these are direct HTTP requests.
 
-| Check | Request | Expected |
-|---|---|---|
-| Unauthenticated | `GET /api/transactions` without a cookie | 401 |
-| Forbidden role | admin session → `GET /api/reports/categories` | 403 |
-| Forbidden role | bob session → `GET /api/admin/users` | 403 |
-| Cross-user record | bob session → `GET /api/transactions/<alice's id>` and `PUT …/favorite` | 404 |
+| Check | Request (who) | Expected | Actual |
+|---|---|---|---|
+| Unauthenticated | `GET /api/transactions`, `GET /api/admin/users` (no session) | 401 | 401, 401 |
+| Forbidden role | `GET /api/reports/categories`, `GET /api/transactions/4` (admin) | 403 | 403, 403 |
+| Forbidden role | `GET /api/admin/users` (bob) | 403 | 403 |
+| Cross-user record | `GET /api/transactions/4`, `PUT /api/transactions/4/favorite`, `POST /api/transactions/4/void` (bob) | 404, alice's record unchanged | 404, 404, 404; alice still sees it POSTED, not favourite |
 
-The same three checks exist as automated tests for all 19 protected endpoints (traceability §4b, page {{page:TRACE}} onwards) and run in the final regression (Part D.1).
+The same checks are automated for all 19 protected endpoints (traceability §4b, page {{page:TRACE}} onwards) and pass in the final regression (Part D.1).
+
+<!-- code: evidence/final/A-demo-run.txt -->
+
+![Figure A-8 — administrator: the user list is available](img/a3-01-admin-users.png)
+
+![Figure A-9 — administrator opening a financial page: "Not allowed." (the API answers 403)](img/a3-02-admin-financial-denied.png)

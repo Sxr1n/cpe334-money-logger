@@ -17,9 +17,23 @@ The two "Failed to … Simulated … failure" lines in the server output are log
 
 ## D.2 Test excerpts
 
-**TO FILL**: two short excerpts with their run output on the final commit:
-1. a cross-feature domain rule — TEST-NFR05-01 (1,000 operations, stored balances = SQL recomputation) or TEST-F11-04 (D-12: an edit that would leave Bank negative is rejected, the exact boundary is accepted);
-2. an access restriction — TEST-F15-05 (401 without a session, 403 for the administrator on `/api/reports/categories`).
+Both tests run against a real PostgreSQL test database through the HTTP API (Supertest), with no mocks. Run output at the end of this section. The "14 skipped" in that output are the other tests of the two files, filtered out by `-t`; in the full regression (D.1) nothing is skipped.
+
+### Cross-feature rule — TEST-F11-04 (F-04 receipt + F-05 payment + F-11 edit; D-12 / BR-07)
+
+Setup: alice receives ฿5,000.00 into Bank, then pays ฿4,000.00 from Bank (Bank ฿1,000.00). Editing the receipt down to ฿3,999.99 would leave Bank at −฿0.01, so it must be rejected with no change. ฿4,000.00 exactly is allowed (Bank = ฿0.00 boundary).
+
+<!-- code: server/tests/f11-corrections.api.test.ts:148-181 -->
+
+### Access restriction — TEST-F15-05 (F-15, NFR-01/NFR-02)
+
+Setup (every test): alice has ฿1,200.00 of November spending; `report()` calls `GET /api/reports/categories` with alice's session cookie by default. The test adds ฿9,999.99 of spending for bob, then checks 401 without a session, 403 for the administrator, and that alice's report still totals only her own ฿1,200.00.
+
+<!-- code: server/tests/f15-categories.api.test.ts:39-50 -->
+
+<!-- code: server/tests/f15-categories.api.test.ts:108-113 -->
+
+<!-- code: evidence/final/D2-excerpts-run.txt -->
 
 TDD red/green evidence per feature is listed in the feature contracts (§9 of each, Appendices 4–19) and in Part B.2–B.3.
 
