@@ -1,0 +1,6 @@
+{
+  "TEST-NFR07-01": {"result": "PASS", "evidence": "redeploy (Deploy demo run 48870952727 attempt 3, revision 00010-5nc -> 00011-dph): bob's data fingerprint 2cbf9dc57859f68a unchanged (`evidence/final/nfr07-v1.0.0.txt`)"},
+  "TEST-NFR08-01": {"result": "PASS", "evidence": "deployed v1.0.0, 5,001 transactions: p95 overview 37 ms, history page 1 37 ms, target <= 500 ms (`evidence/final/nfr08-v1.0.0.txt`)"},
+  "TEST-NFR09-01": {"result": "PASS", "evidence": "CI secret scan (gitleaks) success on 7358faa, run 48870952525; only `.env.example` tracked (`evidence/final/nfr11-v1.0.0.txt`)"},
+  "TEST-NFR11-01": {"result": "PASS", "evidence": "fresh clone of tag v1.0.0 with the README Docker commands (`evidence/final/nfr11-v1.0.0.txt`)"}
+}

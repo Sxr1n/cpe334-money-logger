@@ -2,10 +2,10 @@
 
 ## Current
 - Phase / next checkpoint: D1, Lab 5, D2, Lab 6, Lab 7 submitted. **Final due 13 Dec 23:59** (exam period 1–11 Dec)
-- Next session: FN-Q1/FN-R1 release `v1.0.0`
-- Latest release on main: `v0.3.0-rc1` (commit `a56ebe5`, PR #85, 2026-11-28); previous `v0.2.0-sprint2` (`76aaabc`), `v0.1.0-sprint1` (`e1747cb`)
+- Next session: FN-U1 final UAT re-test by TH-018_P9 → video → fill and build the final PDF
+- Latest release on main: **`v1.0.0`** (commit `7358faa`, PR #98, 2026-12-11); previous `v0.3.0-rc1` (`a56ebe5`, PR #85), `v0.2.0-sprint2` (`76aaabc`), `v0.1.0-sprint1` (`e1747cb`)
 - Active staging branch: `staging/sprint-2` (from `staging/sprint-1` `3fd73fe`; contracts PR #49 merged)
-- Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `a56ebe5` = `v0.3.0-rc1` (revision `s87ce2df5-00007-lk8`, Deploy demo run 46158159954)
+- Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `7358faa` = `v1.0.0` (revision `s87ce2df5-00011-dph`, Deploy demo run 48870952727 attempt 3)
 
 ## Feature board
 | F-ID | Name | Sprint | Status | Owner | Contract | Issue/PR | Evidence |
@@ -47,6 +47,18 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-12-12 — FN-R1 release v1.0.0 + cloud checks — Claude + Sxr1n
+- Done: PR #98 approved by Leviathan-c137 (on `df888e7`, CI 6/6 after re-running a secret-scan job hit by a GitHub API 5xx) and merged (`7358faa`); annotated tag `v1.0.0`; deployed; final PDF builder + Parts A–E (`submission/final/`, test build 154 pages); traceability v0.26, DoD review v0.2, final UAT cases v0.2 (release filled in); `deploy/nfr07_snapshot.py`
+- Evidence: Deploy demo run 48870952727 — attempt 1 failed at the migration job (Cloud SQL `s87ce2df5-pg` 409 invalidState; live `/api/ready` 503 on the old release too; instance RUNNABLE ALWAYS when checked); attempt 2 OK, revision `s87ce2df5-00010-5nc`, smoke 4/4; post-deploy 11/11 (`evidence/final/post-deploy-v1.0.0.txt`); NFR-08 p95 37/37 ms (`nfr08-v1.0.0.txt`); NFR-07 redeploy (attempt 3, revision `00011-dph`) same fingerprint (`nfr07-v1.0.0.txt`); NFR-11 fresh clone PASS (`nfr11-v1.0.0.txt`); NFR-09 CI run 48870952525; regression on `7358faa`: server 140, client 1, E2E 20, Docker OK, 0 failed/skipped (`regression-v1.0.0-7358faa.txt`); matrix 57/57 PASS (`docs/final/verification-matrix.md`)
+- Decisions: none new
+- Open issues: final UAT re-test (handoff to TH-018_P9); Part A demonstrations and access dump, Part D test excerpts, Part E video; both students confirm Part B.4 contributions; TD-07 `uat2` tag
+- Next session: FN-U1 → video → final PDF
+### 2026-12-10 — FN-Q1/FN-R1 release v1.0.0 (prep) — Claude + Sxr1n
+- Done: #96 and #97 approved by Leviathan-c137 and merged (#97 after merging staging in, STATUS/ai-use kept from both sides) → staging `dc3874a`; branch `release/v1.0.0`; final regression with JSON reports; verification matrix generated
+- Evidence: `evidence/final/release-v1.0.0.txt` on `dc3874a` (application code = `v0.3.0-rc1`): server tsc OK, 34 files / 140 passed; client 1 passed + build OK; E2E 20 passed; Docker build OK; 0 failed, 0 skipped. `docs/final/verification-matrix.md` from `evidence/final/run-dc3874a/`: 120 TEST IDs PASS, 53 requirements PASS, 4 NOT RUN (NFR-07/08/09/11, run on the deployed release)
+- Decisions: none new; no migration since `v0.2.0-sprint2`
+- Open issues: release PR needs approval → tag `v1.0.0` → deploy; then post-deploy checks, NFR-08 final, redeploy + retrieve (NFR-07), fresh clone (NFR-11), CI secret scan (NFR-09); UAT handoff to TH-018_P9
+- Next session: tag + deploy + cloud checks
 ### 2026-12-05 — FN-U1 prep: NFR-08 script, final UAT cases — Claude + Sxr1n
 - Done: `deploy/nfr08_measure.py` (TEST-NFR08-01: tops bob up to 5,000 transactions with ฿1.00 receipts, idempotent; 1 warm-up + 20 timed requests each for `/api/overview` and history page 1; nearest-rank p95 vs 500 ms); `docs/uat/final-uat-cases.md` v0.1 (reuse plan for UAT-01–05, UAT-01 not re-runnable as written; new UAT-06–08 for Sprint 2–3 on a fresh "Wallet UAT" account)
 - Evidence: script run locally twice against the dev server (target 300): 294 added then 0 added, 2/2 PASS (local timings are not NFR-08 evidence); UAT-06–08 rehearsal on a local build of `a598ef3` (temporary Playwright script, not committed): 1 passed, every expected value matched

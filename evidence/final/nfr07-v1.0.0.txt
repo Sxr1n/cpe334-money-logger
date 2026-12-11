@@ -1,0 +1,35 @@
+# TEST-NFR07-01 on v1.0.0 (deploy/nfr07_snapshot.py), run by Sxr1n in Cloud Shell; transcribed from screenshots.
+# Target (SRS NFR-07): recorded data is still retrievable after an application container restart and a redeployment.
+# Redeployment = full re-run of Deploy demo run 48870952727 (attempt 3, same tag 7358faa): new migration execution
+# s87ce2df5-migrate-n7knx, new revision s87ce2df5-00011-dph (was s87ce2df5-00010-5nc), so new containers; smoke 4/4 PASS.
+
+## Before the redeploy (revision s87ce2df5-00010-5nc), right after the post-deploy checks
+NFR-07 snapshot 2026-12-11 22:00:49 UTC, https://s87ce2df5-4d7hbszvwq-as.a.run.app, version 7358faa3e7b69e228e5b4454ad508f4b50ee3cf8
+  account 8 Bank: 659600 satang
+  account 9 Credit Card: 0 satang
+  account 10 Salary: 0 satang
+  account 11 Dining: 0 satang
+  account 12 Groceries: 0 satang
+  account 13 Electricity: 0 satang
+  account 14 Telecom: 0 satang
+  account 15 Card CHG01 212018: 500000 satang
+  account 16 Card CHG01 161147: 500000 satang
+  account 17 Card CHG01 220046: 500000 satang
+  transactions: 5001; newest: {'id': 5005, 'date': '2026-12-12', 'total': 500000, 'note': 'CHG-01 post-deploy check', 'status': 'POSTED'}
+fingerprint: 2cbf9dc57859f68a
+
+## After the redeploy (revision s87ce2df5-00011-dph)
+NFR-07 snapshot 2026-12-11 22:08:55 UTC, https://s87ce2df5-4d7hbszvwq-as.a.run.app, version 7358faa3e7b69e228e5b4454ad508f4b50ee3cf8
+  account 8 Bank: 659600 satang
+  account 9 Credit Card: 0 satang
+  account 10 Salary: 0 satang
+  account 11 Dining: 0 satang
+  account 12 Groceries: 0 satang
+  account 13 Electricity: 0 satang
+  account 14 Telecom: 0 satang
+  account 15 Card CHG01 212018: 500000 satang
+  account 16 Card CHG01 161147: 500000 satang
+  account 17 Card CHG01 220046: 500000 satang
+  transactions: 5001; newest: {'id': 5005, 'date': '2026-12-12', 'total': 500000, 'note': 'CHG-01 post-deploy check', 'status': 'POSTED'}
+fingerprint: 2cbf9dc57859f68a
+PASS TEST-NFR07-01: data after the redeploy equals the snapshot 2cbf9dc57859f68a

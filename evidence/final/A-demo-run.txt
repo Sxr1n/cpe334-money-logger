@@ -1,0 +1,57 @@
+# Final Part A demonstrations: output of a temporary Playwright script (not committed) on a local build of tag v1.0.0 (7358faa),
+# fresh seeded dev DB (E2E global setup), APP_VERSION=7358faa…, PW_CHANNEL=chrome. Screenshots: submission/final/img/a2-*, a3-*.
+
+﻿
+run 2026-12-11 22:23:53 UTC; /api/health -> {"status":"ok","version":"7358faa3e7b69e228e5b4454ad508f4b50ee3cf8"}
+setup (API, before screenshots): bob Bank opening balance ฿10,000.00 on 2026-12-01
+$ PUT /api/accounts/8/opening-balance {"amount":1000000,"date":"2026-12-01"}   (bob)
+-> 200 {"id":8,"name":"Bank","type":"CASH","balance":1000000,"openingBalance":1000000,"openingDate":"2026-12-01","archived":false,"creditLimit":null,"availableCredit":null}
+[a2-01-accounts-new-wallet] 2026-12-11 22:23:56 UTC http://localhost:5173/accounts
+[a2-02-receive-salary] 2026-12-11 22:23:57 UTC http://localhost:5173/receive
+transfer line select value: 15 wallet id 15
+after transfer: [["Bank",3970000],["Wallet",80000],["Credit Card",0],["Salary",0],["Dining",0],["Electricity",0],["Groceries",0],["Telecom",0]]
+[a2-03-pay-split-form] 2026-12-11 22:23:58 UTC http://localhost:5173/pay
+[a2-04-overview-after-relogin] 2026-12-11 22:23:59 UTC http://localhost:5173/overview
+[a2-05-history-filter-after-relogin] 2026-12-11 22:24:01 UTC http://localhost:5173/transactions?q=final+demo
+persistence, read back after logging in again:
+$ GET /api/transactions?q=final%20demo&page=1&pageSize=10   (bob, new session)
+-> 200 {"items":[{"id":3,"form":"PAYMENT","date":"2026-12-12","total":65000,"note":"Final demo dinner and market","status":"POSTED","isFavorite":false,"primaryAccount":{"id":15,"name":"Wallet","type":"CASH"},"lines":[{"id":3,"account":{"id":11,"name":"Dining","type":"EXPENSE"},"amount":45000},{"id":4,"account":{"id":12,"name":"Groceries","type":"EXPENSE"},"amount":20000}],"createdAt":"2026-12-11T22:23:58.511Z"},{"id":2,"form":"PAYMENT","date":"2026-12-12","total":30000,"note":"Final demo transfer","status":"POSTED","isFavorite":false,"primaryAccount":{"id":8,"name":"Bank","type":"CASH"},"lines":[{"id":2,"account":{"id":15,"name":"Wallet","type":"CASH"},"amount":30000}],"createdAt":"2026-12-11T22:23 …
+$ GET /api/overview   (bob, new session)
+-> 200 {"cash":{"items":[{"id":8,"name":"Bank","balance":3970000},{"id":15,"name":"Wallet","balance":15000}],"total":3985000},"loanTaken":{"items":[{"id":9,"name":"Credit Card","balance":0}],"total":0},"loanGiven":{"items":[],"total":0},"month":{"from":"2026-12-01","to":"2026-12-31","income":3000000,"expense":65000,"net":2935000}}
+[a2-06-edit-rejected] 2026-12-11 22:24:03 UTC http://localhost:5173/transactions/3/edit
+rule rejection, the same edit through the API:
+$ PUT /api/transactions/3 {"form":"PAYMENT","primaryAccountId":15,"date":"2026-12-12","total":200000,"note":"Final demo dinner and market","lines":[{"accountId":11,"amount":180000},{"accountId":12,"amount":20000}]}   (bob)
+-> 422 {"error":{"code":"RULE_VIOLATION","message":"Business rule violation.","details":{"total":"Wallet would go below ฿0.00 (−฿1,200.00)"}}}
+$ GET /api/overview   (bob)
+-> 200 {"cash":{"items":[{"id":8,"name":"Bank","balance":3970000},{"id":15,"name":"Wallet","balance":15000}],"total":3985000},"loanTaken":{"items":[{"id":9,"name":"Credit Card","balance":0}],"total":0},"loanGiven":{"items":[],"total":0},"month":{"from":"2026-12-01","to":"2026-12-31","income":3000000,"expense":65000,"net":2935000}}
+overview identical before and after the rejected edit: true
+[a2-07-reports] 2026-12-11 22:24:06 UTC http://localhost:5173/reports
+$ GET /api/reports/categories?from=2026-12-01&to=2026-12-31   (bob)
+-> 200 {"from":"2026-12-01","to":"2026-12-31","total":65000,"items":[{"accountId":11,"name":"Dining","archived":false,"total":45000,"percent":69.2},{"accountId":12,"name":"Groceries","archived":false,"total":20000,"percent":30.8}]}
+$ GET /api/summary?from=2026-12-01&to=2026-12-31   (bob)
+-> 200 {"from":"2026-12-01","to":"2026-12-31","income":3000000,"expense":65000,"net":2935000}
+$ POST /api/transactions {"form":"RECEIPT","primaryAccountId":1,"date":"2026-12-10","total":12345,"note":"alice private","lines":[{"accountId":3,"amount":12345}]}   (alice)
+-> 201 {"id":4,"form":"RECEIPT","date":"2026-12-10","total":12345,"note":"alice private","status":"POSTED","isFavorite":false,"primaryAccount":{"id":1,"name":"Bank","type":"CASH"},"lines":[{"id":5,"account":{"id":3,"name":"Salary","type":"INCOME"},"amount":12345}],"createdAt":"2026-12-11T22:24:06.722Z"}
+A.3 access checks:
+$ GET /api/transactions   (no session)
+-> 401 {"error":{"code":"UNAUTHENTICATED","message":"Please log in."}}
+$ GET /api/admin/users   (no session)
+-> 401 {"error":{"code":"UNAUTHENTICATED","message":"Please log in."}}
+$ GET /api/reports/categories   (admin)
+-> 403 {"error":{"code":"FORBIDDEN","message":"You do not have access to this resource."}}
+$ GET /api/transactions/4   (admin)
+-> 403 {"error":{"code":"FORBIDDEN","message":"You do not have access to this resource."}}
+$ GET /api/admin/users   (bob)
+-> 403 {"error":{"code":"FORBIDDEN","message":"You do not have access to this resource."}}
+$ GET /api/transactions/4   (bob)
+-> 404 {"error":{"code":"NOT_FOUND","message":"Not found."}}
+$ PUT /api/transactions/4/favorite {"favorite":true}   (bob)
+-> 404 {"error":{"code":"NOT_FOUND","message":"Not found."}}
+$ POST /api/transactions/4/void   (bob)
+-> 404 {"error":{"code":"NOT_FOUND","message":"Not found."}}
+$ GET /api/transactions/4   (alice)
+-> 200 {"id":4,"form":"RECEIPT","date":"2026-12-10","total":12345,"note":"alice private","status":"POSTED","isFavorite":false,"primaryAccount":{"id":1,"name":"Bank","type":"CASH"},"lines":[{"id":5,"account":{"id":3,"name":"Salary","type":"INCOME"},"amount":12345}],"createdAt":"2026-12-11T22:24:06.722Z"}
+alice's record unchanged after bob's attempts: true
+[a3-01-admin-users] 2026-12-11 22:24:08 UTC http://localhost:5173/admin/users
+[a3-02-admin-financial-denied] 2026-12-11 22:24:11 UTC http://localhost:5173/overview
+  1 passed (22.6s)
