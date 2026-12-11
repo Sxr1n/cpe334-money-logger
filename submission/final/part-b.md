@@ -7,7 +7,7 @@ Every feature followed the same chain: Issue → contract (`spec(Fxx)` commit, r
 | `v0.1.0-sprint1` | 2026-11-14 | `e1747cb` | #32 (Leviathan-c137) | Sprint 1: F-01–F-06 (D1) | not deployed as tagged (no cloud yet); the course cloud opened for Lab 5 and the first deploy was release `b903e00` (2026-11-21), then `0831d0b` |
 | `v0.2.0-sprint2` | 2026-11-28 | `76aaabc` | #77 (Leviathan-c137) | Sprint 2 F-07–F-12, Sprint 3 F-13–F-16, CHG-01 | `s87ce2df5-00006-bbr` |
 | `v0.3.0-rc1` | 2026-11-28 | `a56ebe5` | #85 (Leviathan-c137) | DEF-01 fix, F-08 AC-F08-07 (NFR-05), test clean-up (D2 candidate; Lab 6 UAT) | `s87ce2df5-00007-lk8` |
-| `v1.0.0` | **TO FILL** | **TO FILL** | #98 (**TO FILL**) | Final: application code identical to `v0.3.0-rc1`; final evidence, traceability, DoD review | **TO FILL** |
+| `v1.0.0` | 2026-12-11 | `7358faa` | #98 (Leviathan-c137) | Final: application code identical to `v0.3.0-rc1`; final evidence, traceability, DoD review | `s87ce2df5-00010-5nc`, redeployed as `s87ce2df5-00011-dph` (NFR-07 check) |
 
 The Lab 6 controlled-defect exercise (DEF-03) was deployed only as no-traffic revisions `s87ce2df5-00008-yon` / `-00009-jow` and never released to `main` (Part D.4).
 

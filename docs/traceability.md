@@ -3,8 +3,8 @@
 | Item | Value |
 |---|---|
 | Sources | `docs/srs.md` v0.2, `docs/features.md` v0.1 |
-| Document version | 0.25 |
-| Tested release | `v0.2.0-sprint2` (`76aaabc`, deployed); results after it are per commit until `v0.3.0-rc1` |
+| Document version | 0.26 |
+| Tested release | `v1.0.0` (`7358faa`, deployed as revision `s87ce2df5-00011-dph`); final results per requirement: `docs/final/verification-matrix.md` |
 
 Sprint 1 AC and TEST IDs below are **planned**; their full text, STS rows and results live in the Sprint 1 contracts (`docs/sprints/sprint-1/`). Sprint 2–3 requirements are allocated to a feature and sprint; their AC/TEST are written with the sprint's contracts. Test results use `PASS / FAIL / SKIPPED / NOT RUN / INCOMPLETE` with the commit SHA.
 
@@ -75,9 +75,9 @@ A rule shared by several features is verified in Sprint 1 where it first applies
 | NFR-04 | F-01 | 1 / 1 | AC-F01-04, AC-F01-07 | TEST-F01-04, TEST-F01-07 |
 | NFR-05 | SR-02 | 1 (integer satang) / 2 (1,000-transaction test) | AC-F05-01 (exact satang balances) | TEST-F05-01; Sprint 2: AC-F08-07 / TEST-NFR05-01 |
 | NFR-06 | SR-02; F-04 | 1 / 1 | AC-F04-06 | TEST-F04-06 |
-| NFR-07 | SR-03 | 2 (Lab 5) | planned | TEST-NFR07-01 (planned) |
-| NFR-08 | SR-04 | 3 | planned | TEST-NFR08-01 (planned) |
-| NFR-09 | SR-03 | 2 (Lab 5) | planned | TEST-NFR09-01 (planned) |
+| NFR-07 | SR-03 | 2 (Lab 5) / every release | Redeploy, then retrieve the same data (`deploy/nfr07_snapshot.py`) | TEST-NFR07-01 |
+| NFR-08 | SR-04 | 3 | p95 ≤ 500 ms, 5,000 transactions, deployed (`deploy/nfr08_measure.py`) | TEST-NFR08-01 |
+| NFR-09 | SR-03 | 2 (Lab 5) / every release | CI secret scan (gitleaks) on the release commit; only `.env.example` tracked | TEST-NFR09-01 |
 | NFR-10 | F-04, F-05 (S1); F-07 (S2) | 1 / 2 | AC-F04-07, AC-F05-08 | TEST-F04-07, TEST-F05-08 |
 | NFR-11 | SR-03 | 1 / every release | Fresh-clone check (manual, recorded per release) | TEST-NFR11-01 |
 
@@ -227,8 +227,8 @@ Short descriptions; full wording in `docs/sprints/sprint-3/` (v0.1, D2-S5). F-15
 | ~~Q-03~~ resolved as D-10 (SRS v0.5): editing allowed after transactions, rejected if the balance would go negative. | FR-10, F-08 | AC-F08-02, AC-F08-03. |
 | Q-02: administrator aggregate statistics — no requirement exists; current answer is "none". | — | Close as "no" unless the team adds an FR. |
 | Sprint 1 accepts only RECEIPT←INCOME and PAYMENT→EXPENSE/LOAN_TAKEN lines; other §4.2 line types return 422 until F-09/F-10 (decided D1-S4). | BR-03, FR-14–17 | Resolved by the Sprint 2 contracts: F-09 (CASH lines), F-10 (LOAN lines, full table, AC-F10-06). |
-| NFR-07, NFR-09 and NFR-11 are per-release checks (redeploy + retrieve, CI secret scan, fresh clone). | SR-03 | Lab 5 evidence for `v0.1.0-sprint1`; repeated on `v1.0.0` (TEST-NFR07-01, TEST-NFR09-01, TEST-NFR11-01) and recorded in the final matrix. |
-| **NFR-08 has not been measured yet** (5,000 transactions for one user, p95 ≤ 500 ms on the deployed environment). | SR-04 | TEST-NFR08-01: scripted measurement on the deployed `v1.0.0`; until then NOT RUN. |
+| NFR-07, NFR-09 and NFR-11 are per-release checks (redeploy + retrieve, CI secret scan, fresh clone). | SR-03 | Lab 5 evidence for `v0.1.0-sprint1`; repeated on `v1.0.0` 2026-12-11/12: all PASS (`evidence/final/nfr07-v1.0.0.txt`, CI run 48870952525, `evidence/final/nfr11-v1.0.0.txt`). |
+| ~~NFR-08 not measured~~ resolved: measured on the deployed `v1.0.0` with 5,001 transactions (p95 37 ms / 37 ms). | SR-04 | TEST-NFR08-01 PASS (`evidence/final/nfr08-v1.0.0.txt`). |
 | TEST-F01-05 (401) and TEST-F02-04 (admin 403) list only Sprint 1 endpoints. | NFR-01, NFR-02 | Endpoints added in Sprints 2–3 are covered by each feature's own access AC; §4b maps every protected endpoint to its tests. |
 
 ## 4. Approved changes
@@ -289,3 +289,4 @@ Every protected endpoint (19; `/api/auth/login`, `/api/health` and `/api/ready` 
 | 0.23 | 2026-11-28 | AC-F08-07 (NFR-05) PASS on `ced1120`; AC-F14-03 re-run on the F-11 void API | D2-RC |
 | 0.24 | 2026-11-28 | AC-F04-08 (DEF-01 regression) PASS on `5fa7f24`; header version and tested release brought up to date | DEF-01 / D2-RC |
 | 0.25 | 2026-12-03 | Final traceability: NFR-01/NFR-02 rows include the Sprint 2–3 access AC; §4b access checks per protected endpoint; coverage gaps updated (NFR-08 not measured yet; per-release NFR checks for `v1.0.0`) | FN-T1 |
+| 0.26 | 2026-12-12 | Tested release `v1.0.0` (`7358faa`); NFR-07/08/09/11 checks defined and PASS on the deployed release; final matrix 57/57 PASS | FN-R1 |

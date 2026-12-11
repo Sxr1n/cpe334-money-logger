@@ -1,0 +1,8 @@
+# TEST-NFR08-01 on v1.0.0 (deploy/nfr08_measure.py), run by Sxr1n in Cloud Shell right after the post-deploy checks; transcribed from a screenshot.
+# Release: tag v1.0.0 = 7358faa, revision s87ce2df5-00010-5nc. Target (SRS NFR-08): p95 <= 500 ms, 20 requests each, 5,000 transactions.
+NFR-08 measurement 2026-12-11 22:00:47 UTC against https://s87ce2df5-4d7hbszvwq-as.a.run.app, version 7358faa3e7b69e228e5b4454ad508f4b50ee3cf8
+bob has 5001 transactions; adding 0 to reach 5000
+bob now has 5001 transactions
+PASS overview | 20 requests | p95 37 ms (target <= 500) | min 32, median 35, max 38 | all: 35, 34, 35, 35, 37, 35, 35, 35, 35, 35, 37, 34, 32, 34, 35, 34, 36, 35, 38, 34
+PASS history page 1 | 20 requests | p95 37 ms (target <= 500) | min 33, median 34, max 38 | all: 38, 37, 34, 33, 34, 33, 34, 34, 36, 36, 34, 34, 36, 34, 34, 33, 35, 34, 35, 36
+2/2 passed

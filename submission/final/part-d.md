@@ -1,17 +1,19 @@
 ## D.1 Final build and regression
 
-**TO FILL** with the CI run on the `v1.0.0` merge commit (Deploy demo workflow: CI 6/6, deploy, smoke). The local release run below was made on staging `dc3874a` before the release PR. `git diff dc3874a <v1.0.0> -- server client e2e Dockerfile package.json playwright.config.ts deploy .github` is expected to be empty (**TO FILL**: verified result).
-
 | Item | Value |
 |---|---|
-| Commit | `dc3874a` (staging, merged into `main` by release PR #98) |
-| Commands | `cd server && npx tsc --noEmit && npx vitest run` · `cd client && npm test && npm run build` · `npx playwright test` · `docker build .` |
+| Commit | `7358faa` = tag `v1.0.0` on `main` (release PR #98). Application code identical to `v0.3.0-rc1`: `git diff a56ebe5 7358faa -- server/src client/src server/prisma e2e Dockerfile package.json playwright.config.ts .github` is empty |
+| CI on the release commit | run 48870952525 (and the `test` job of Deploy demo run 48870952727): server tests, client build, E2E, Docker image build, secret scan — 6/6 success |
+| Local run (JSON reports for the matrix) | 2026-12-12, Windows, `PW_CHANNEL=chrome`; reports in `evidence/final/run-7358faa/` |
+| Commands | `cd server && npx tsc --noEmit && npx vitest run` · `cd client && npx vitest run && npm run build` · `npx playwright test` · `docker build .` |
 | Server | tsc OK; 34 files, **140 passed**, 0 failed, 0 skipped |
 | Client | **1 passed**; build OK |
 | E2E | **20 passed**, 0 failed, 0 skipped |
 | Docker | image build OK |
 
-<!-- code: evidence/final/release-v1.0.0.txt -->
+The two "Failed to … Simulated … failure" lines in the server output are logged by the atomicity tests TEST-F04-06 and TEST-F11-09, which inject a failure on purpose; both tests pass.
+
+<!-- code: evidence/final/regression-v1.0.0-7358faa.txt -->
 
 ## D.2 Test excerpts
 
@@ -29,7 +31,7 @@ Tester: UAT Team TH-018_P9 (students P.D. and N.K.; full names in the appendix o
 |---|---|---|---|
 | Lab 6 (2026-11-29) | UAT-01–UAT-05 (Sprint 1 scope) | `v0.3.0-rc1` (`a56ebe5`, revision `s87ce2df5-00007-lk8`) | UAT-01–04 PASS; UAT-05 PASS for steps 1–4 and 7, step 6 not run; DEF-01 re-test PASS; ACCEPTED (pages from {{page:UAT1}}) |
 | Lab 6 controlled exercise (2026-11-29) | Issue #92 → DEF-03 | `98efb05` → corrected `4769ba2` (no-traffic tag `uat2`) | re-test PASS at 20:20 |
-| Final (**TO FILL** date) | UAT-02–UAT-05 reused (incl. UAT-05 step 6), UAT-06–UAT-08 new for Sprint 2–3 | `v1.0.0` (**TO FILL** commit, revision) | **TO FILL** (pages from {{page:UATF}}) |
+| Final (**TO FILL** date) | UAT-02–UAT-05 reused (incl. UAT-05 step 6), UAT-06–UAT-08 new for Sprint 2–3 | `v1.0.0` (`7358faa`, revision `s87ce2df5-00011-dph`) | **TO FILL** (pages from {{page:UATF}}) |
 
 ## D.4 Defects
 
@@ -48,11 +50,22 @@ No open defect and no blocker at the time of writing. Full register with sources
 
 ## D.6 Deployment and post-deployment checks
 
-**TO FILL** after the deploy:
-- Deploy demo run ID, revision, `/api/health` version = the `v1.0.0` commit;
-- `deploy/post_deploy_checks.py` result on `v1.0.0`;
-- NFR-07: data written before a redeploy is retrieved after it (same record IDs and balances);
-- NFR-11: fresh clone from GitHub reaches a running app with the README commands.
+| Step | Evidence | Result |
+|---|---|---|
+| Deploy through the pipeline | Deploy demo run 48870952727 on `7358faa`. Attempt 1 failed at the migration job because Cloud SQL `s87ce2df5-pg` refused connections (`409 invalidState`; the live `/api/ready` of the previous release also returned 503 then). The instance was `RUNNABLE` shortly after; attempt 2 (failed jobs re-run, no change) passed | migration `s87ce2df5-migrate-7xlc8` OK, revision `s87ce2df5-00010-5nc` 100% traffic, smoke 4/4 PASS |
+| Version check | `GET /api/health` → `7358faa3e7b69e228e5b4454ad508f4b50ee3cf8`; `/api/ready` → `{"status":"ready","db":"connected"}` | PASS |
+| Post-deploy checks (CHG-01 behaviour and Sprint 1 paths, incl. 401/403/404) | `deploy/post_deploy_checks.py`, Cloud Shell, 2026-12-11 22:00 UTC | **11/11 PASS** |
+| NFR-08 | `deploy/nfr08_measure.py`, 5,001 transactions, 20 timed requests each | p95 **37 ms** / **37 ms** (≤ 500) PASS |
+| NFR-07 redeploy + retrieve | snapshot → full re-run of the Deploy demo run (attempt 3: new migration execution, revision `s87ce2df5-00011-dph`, smoke 4/4) → snapshot | same fingerprint `2cbf9dc57859f68a`: PASS |
+| NFR-11 fresh clone | clone of tag `v1.0.0`, `docker compose build --no-cache` + `up` | 4 migrations, seed, health `7358faa`, login 200: PASS |
+
+<!-- code: evidence/final/post-deploy-v1.0.0.txt -->
+
+<!-- code: evidence/final/nfr08-v1.0.0.txt -->
+
+<!-- code: evidence/final/nfr07-v1.0.0.txt -->
+
+<!-- code: evidence/final/nfr11-v1.0.0.txt -->
 
 ## D.7 Reproducible setup summary
 

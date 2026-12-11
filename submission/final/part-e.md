@@ -6,7 +6,7 @@
 | Access | **TO FILL**: YouTube link, visibility "Unlisted" (anyone with the link can view) |
 | Length | **TO FILL** (≤ 4 minutes) |
 | Presenters | Sxr1n and Leviathan-c137, presenting together in the same recording |
-| Assessed release | `v1.0.0` (**TO FILL** commit) on https://s87ce2df5-4d7hbszvwq-as.a.run.app; the version is shown from `/api/health` in the video |
+| Assessed release | `v1.0.0` (`7358faa`, revision `s87ce2df5-00011-dph`) on https://s87ce2df5-4d7hbszvwq-as.a.run.app; the version is shown from `/api/health` in the video |
 
 ## E.2 Timestamp index
 

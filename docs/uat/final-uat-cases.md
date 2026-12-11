@@ -2,11 +2,11 @@
 
 | Item | Value |
 |---|---|
-| Release under test | `v1.0.0` — commit, Cloud Run revision and date filled in when it is deployed (FN-R1) |
+| Release under test | `v1.0.0` — commit `7358faa3e7b69e228e5b4454ad508f4b50ee3cf8`, Cloud Run revision `s87ce2df5-00011-dph`, deployed 2026-12-11 (UTC) |
 | URL | https://s87ce2df5-4d7hbszvwq-as.a.run.app (check the version at `/api/health` and in the page footer) |
 | UAT Team | TH-018_P9 (วอดส์), the Lab 6 UAT Team |
 | Earlier cases | `docs/uat/sprint-1-uat-cases.md` v0.7 (Lab 6, accepted on `v0.3.0-rc1`) |
-| Document version | 0.1 (draft) |
+| Document version | 0.2 |
 
 Final handout §3.4: reuse the Lab 6 cases where relevant and re-test the journeys affected by later work. Sprints 2–3 added account management, transfers, corrections, search, favourites, duplicate and reports, so this document adds UAT-06 to UAT-08 for them.
 
@@ -86,3 +86,4 @@ Report every finding as a GitHub Issue in this repository with a title starting 
 | Ver | Date | Change | Reason |
 |---|---|---|---|
 | 0.1 | 2026-12-05 | Draft: reuse plan for UAT-01–05; new UAT-06–08 for Sprint 2–3. Product Team rehearsal of UAT-06–08 on a local build of staging `a598ef3` (temporary Playwright script, not committed): every expected value matched; the exact rejection text of UAT-07 step 4 was taken from it. The rehearsal is not UAT evidence | Final §3.4 (FN-U1 prep) |
+| 0.2 | 2026-12-12 | Release under test filled in (`v1.0.0`, `7358faa`, revision `s87ce2df5-00011-dph`) before the handoff | FN-R1 |
