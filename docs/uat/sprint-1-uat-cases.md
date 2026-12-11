@@ -6,9 +6,9 @@
 | UAT Team | `<partner team name, students>` |
 | Product | Personal Money and Expense Logging System (Theme 7) |
 | Sprint 1 baseline | tag `v0.1.0-sprint1`, commit `e1747cb` (application code) |
-| Deployed release under test | `<main commit SHA>` = tag `<release tag>`. It contains the Sprint 1 features unchanged in behaviour except the approved changes listed below, plus Sprint 2–3 features that are not part of this UAT |
+| Deployed release under test | `a56ebe5` (`a56ebe5112242ab3217f02b6ecea2c27defdccdd`) = tag `v0.3.0-rc1`, deployed 2026-11-28 as Cloud Run revision `s87ce2df5-00007-lk8` (Deploy demo run 46158159954). It contains the Sprint 1 features unchanged in behaviour except the approved changes listed below, plus Sprint 2–3 features that are not part of this UAT |
 | Approved changes since `v0.1.0-sprint1` that touch Sprint 1 screens | D-10 (F-08): after an opening balance is set, Accounts shows **Edit opening balance** instead of no button. CHG-01: a Credit Card can have an optional credit limit (none is set on the test accounts). DEF-01: after Save, Receive money shows the new balance in the account list without a reload |
-| URL | `<Cloud Run URL>` · running version: open `<URL>/api/health` → `version` must equal the SHA above |
+| URL | https://s87ce2df5-4d7hbszvwq-as.a.run.app · running version: open https://s87ce2df5-4d7hbszvwq-as.a.run.app/api/health → `version` must equal the SHA above |
 | Accepted-for-test scope | F-01 Authentication and session, F-02 Administrator user access, F-03 Opening balance, F-04 Receive money, F-05 Make a payment or record a charge, F-06 Overview, summary and history (contracts in `docs/sprints/sprint-1/`) |
 | Not in scope | Sprint 2–3 features that are visible on the release: Favourites and Reports menus; New account / Rename / Archive / Credit limit and Edit opening balance on Accounts; transfer and loan options in the line lists; Edit / Void / Duplicate / Add to favourites on a transaction page; History filters. **Do not use them during this UAT** (they would change the expected values). Findings about them are welcome but are recorded as outside Sprint 1 scope |
 
@@ -104,11 +104,13 @@ Each USER starts with seven synthetic accounts and no money: Bank (Cash), Credit
 ## 4 Result record (filled in by the UAT Team)
 | Case | Tester (name, team) | Date/time | Version (`/api/health`) | Actual result (what you saw) | PASS / FAIL / BLOCKED | Evidence ID |
 |---|---|---|---|---|---|---|
-| UAT-01 | | | | | | |
-| UAT-02 | | | | | | |
-| UAT-03 | | | | | | |
-| UAT-04 | | | | | | |
-| UAT-05 | | | | | | |
+| UAT-01 | P.D., TH-018_P9 | 2026-11-29 (time not recorded) | `a56ebe5`, revision `s87ce2df5-00007-lk8` | Income ฿30,000 and expense ฿1,200 recorded; Overview Cash ฿33,800.00, Net ฿28,800.00. Step 3: right after Save the Receiving list showed **Bank (฿35,000.00)** without a reload (DEF-01 re-test, gap report §4) | PASS | FIG-PARTNER-01; gap report §4 |
+| UAT-02 | N.K., TH-018_P9 | 2026-11-29; step 4 ~19:25 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | ฿33,800.01 rejected ("Not enough money in Bank (balance ฿33,800.00)"); ฿0.01 card repayment rejected ("More than the outstanding debt ฿0.00"). Step 4: Overview still Cash ฿33,800.00, Income ฿30,000.00, Expense ฿1,200.00, Net ฿28,800.00; History still 3 rows | PASS | FIG-PARTNER-02, -03; gap report GAP-02 |
+| UAT-03 | P.D., TH-018_P9 (steps 1–3: TH-018_P9, tester not named in the gap report) | 2026-11-29; steps 1–3 ~19:15 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | bob's ฿100.00 receipt saved; alice opening its URL saw "Not found."; alice's History 3 rows, Bank ฿33,800.00, no bob data. alice at `/admin/users`: "Not found."; admin on a financial page: "Not allowed." | PASS | FIG-PARTNER-04, -05; gap report GAP-01 |
+| UAT-04 | N.K., TH-018_P9 | 2026-11-29 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | Same balances after a hard reload and after logging in again (Cash ฿33,800.00, Income ฿30,000.00, Expense ฿1,200.00, Net ฿28,800.00) | PASS | FIG-PARTNER-06 |
+| UAT-05 | P.D., TH-018_P9 | 2026-11-29 ~00:54–00:55 | `a56ebe5`, revision `s87ce2df5-00007-lk8` | admin disabled bob → DISABLED; bob's open session went to the Login page; bob's log-in refused with "Invalid username or password." (password box emptied, "Required"); no Disable button on admin's own row. Step 5 (wrong password) not recorded separately. **Step 6 (Enable bob, Cash B + ฿100.00) not run** | PASS for steps 1–4 and 7; step 6 NOT RUN | FIG-PARTNER-07 to -10; gap report §3 note |
+
+Transcribed by the Product Team on 2026-11-29 from the UAT Team's two records: the sign-off record (initial run) and the gap report (supplementary run ~19:10–19:30 on the same revision). Both are attached to the Lab 6 PDF; they name the testers (P.D., N.K.) in full with student IDs, which are kept out of this public repository. No finding was reported and no `[UAT]` Issue was opened.
 
 Report every finding as a GitHub Issue in this repository (https://github.com/Sxr1n/cpe334-money-logger/issues/new) with a title starting `[UAT]` — the Product Team adds the `lab6` label — or in the shared handoff sheet, with: case/step, version, what you typed, expected, actual, screenshot.
 
@@ -119,3 +121,6 @@ Report every finding as a GitHub Issue in this repository (https://github.com/Sx
 | 0.2 | 2026-11-20 | Exact screen texts (payment success, rejection messages, history rows, detail page) after a Product Team rehearsal of all five cases on a local build of the same code (all steps gave the expected results). The rehearsal is not UAT evidence | Make the cases executable without explanations |
 | 0.3 | 2026-11-21 | bob's expected values made relative (bob was used for the Lab 5 live demo); alice stays untouched | Deployed data is shared with the Lab 5 evidence |
 | 0.4 | 2026-11-28 | Release under test is now a later main release (Sprint 1 + approved changes + Sprint 2–3). Listed the approved changes that touch Sprint 1 screens (D-10, CHG-01, DEF-01) and the visible out-of-scope functions; UAT-01 step 2 button text, step 3 updated account list, exact option names in the line lists; Issue title prefix instead of a label. Product Team rehearsal of all five cases on a local build of the candidate code (`6a46b12`): every expected result matched the screen. The rehearsal is not UAT evidence | Deployed release changed after v0.3 |
+| 0.5 | 2026-11-28 | Filled the release under test (`v0.3.0-rc1`, `a56ebe5`) and the URL after the deploy | D2-RC |
+| 0.6 | 2026-11-28 | Added the deployed Cloud Run revision to the release under test (Lab 6 handout §3.1 asks for tag/commit and deployed revision) | Lab 6 |
+| 0.7 | 2026-11-29 | §4 result record filled from the UAT Team's sign-off record and gap report (cases unchanged) | Lab 6 Part B results received |

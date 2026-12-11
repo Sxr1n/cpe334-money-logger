@@ -121,7 +121,7 @@ Staging is healthy (15 PRs merged, 43/44 CI runs green, 146 tests pass on the CH
 | Docker image includes dev dependencies | Larger image, slower deploy | Low | Prune in the Dockerfile before Final |
 | Repository working copy lives in OneDrive | OneDrive zeroed `.git` files on 2026-11-26 (recovered from origin) | High (process) | Sxr1n moves the clone out of OneDrive before the release |
 
-## D.3 Retrospective (DRAFT, both students confirm before submission)
+## D.3 Retrospective (confirmed by both students, 2026-11-29)
 
 - **What helped:** Contract-first plus the required CI check. Run 45667938623 blocked a broken F-09 E2E before merge, and CHG-01 went contract-review (#73) → red `f8a9b70` → green `1660d08` in one day with no regression.
 - **What hurt:** Work piled up on staging. Sprint 2 features F-09–F-11 started late (24–27 Nov), and nothing reached `main` for a week (M-2, M-5), so the CHG-01 deploy and the partner UAT are squeezed into the deadline day.
@@ -148,3 +148,20 @@ The snapshot above is kept unchanged. After it was taken:
 - known items are non-blocking: the minor display issue (DEF-01 to register) and the pending partner UAT re-test (owner: both, Lab 6).
 
 This verdict covers only the maintained Sprint 1 scope, not the whole three-sprint product. F-08 AC-F08-07 is still open.
+
+## D.4b Status at submission (after `v0.3.0-rc1`, 2026-11-28)
+
+D.1 and D.4 above are kept as they were. After D.4:
+- PR #85 released staging to `main` as `a56ebe5`, tagged `v0.3.0-rc1`. Deploy demo run 46158159954 deployed revision `s87ce2df5-00007-lk8`: smoke 4/4, `/api/health` = `a56ebe5…`.
+- The CHG-01 code is unchanged in that release. `git diff v0.2.0-sprint2 v0.3.0-rc1 -- server/src client/src server/prisma` touches only `ReceiveMoneyPage.tsx` (DEF-01) and removes `server/prisma/e2e-void.ts`.
+
+| Item | Status at submission |
+|---|---|
+| Deployed version | `v0.3.0-rc1` = `a56ebe5` (includes CHG-01 as released in `v0.2.0-sprint2`) |
+| Automated tests | `evidence/d2/release-v0.3.0-rc1.txt` on `d9fa4c8`: server 34 files / 140 passed, client 1 passed, E2E 20 passed, Docker build OK; 0 failed, 0 skipped |
+| Post-deploy checks | `evidence/d2/post-deploy-v0.3.0-rc1.txt`: the same 11 checks, **11/11 PASS** on the new revision (CHG-01 PD-02..06, preserved paths PD-07..11) |
+| Defects | **DEF-01** (Receive page stale balance, minor) registered as Issue #81, red `85d87d1` → green `5fa7f24`, released in `v0.3.0-rc1`; status FIXED, re-test by the Lab 6 partner pending. **DEF-02** (Lab 5 seed reset user status, fixed in `v0.1.0-sprint1`) CLOSED |
+| Technical debt (D.2) | Resolved: `e2e-void.ts` (TEST-F14-03 now uses the F-11 void API) and the F-11 BR-18 re-validation (AC-F11-12, TEST-F11-12 PASS). F-08 AC-F08-07 (TEST-NFR05-01) is now PASS. The other D.2 items are still open |
+| Selected user tests | Lab 6 partner UAT (team วอดส์, TH-018_P9) on `v0.3.0-rc1`, 2026-11-29: **ACCEPTED**, 0 findings; DEF-01 re-test PASS (CLOSED). UAT-05 step 6 not run. Controlled exercise DEF-03 (Lab 6 §3.5) fixed and re-tested PASS on a no-traffic revision; live release unchanged |
+
+**Verdict at submission: READY** for the maintained Sprint 1 scope, with the same reasons as D.4. The partner UAT accepted the release and DEF-01 is CLOSED; only UAT-05 step 6 remains to be recorded by the partner (non-blocking).

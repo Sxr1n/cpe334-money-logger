@@ -1,11 +1,11 @@
 # Project Status — อัปเดตทุกครั้งที่จบ session
 
 ## Current
-- Phase / next checkpoint: D1 submitted; Lab 5 submitted on LEB2 2026-11-22 (`lab5_sec131_Help_me.pdf`, team 59). **D2, Lab 6 and Lab 7 due 29 Nov 23:59**; Final 13 Dec
-- Next session: RC `v0.3.0-rc1` (release PR → tag → deploy → post-deploy checks) · Lab 7 PDF · D2 PDF parts · Lab 6 partner UAT (cloud test accounts through the private handoff) · due 29 Nov 23:59
-- Latest release on main: `v0.2.0-sprint2` (commit `76aaabc`, tagged on `main`, 2026-11-27); previous `v0.1.0-sprint1` (`e1747cb`)
+- Phase / next checkpoint: D1, Lab 5, D2, Lab 6, Lab 7 submitted. **Final due 13 Dec 23:59** (exam period 1–11 Dec)
+- Next session: FN-Q1/FN-R1 release `v1.0.0`
+- Latest release on main: `v0.3.0-rc1` (commit `a56ebe5`, PR #85, 2026-11-28); previous `v0.2.0-sprint2` (`76aaabc`), `v0.1.0-sprint1` (`e1747cb`)
 - Active staging branch: `staging/sprint-2` (from `staging/sprint-1` `3fd73fe`; contracts PR #49 merged)
-- Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `76aaabc` = `v0.2.0-sprint2` (revision `s87ce2df5-00006-bbr`, Deploy demo run 46064946596)
+- Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `a56ebe5` = `v0.3.0-rc1` (revision `s87ce2df5-00007-lk8`, Deploy demo run 46158159954)
 
 ## Feature board
 | F-ID | Name | Sprint | Status | Owner | Contract | Issue/PR | Evidence |
@@ -44,9 +44,71 @@
 ## Open defects / changes (สรุป รายละเอียดอยู่ใน docs/changes.md)
 | ID | Summary | Severity | Status |
 |---|---|---|---|
-| DEF-01 | Receive money shows a stale balance after Save (#81) | minor | FIXED, not released |
+| DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-12-10 — FN-Q1/FN-R1 release v1.0.0 (prep) — Claude + Sxr1n
+- Done: #96 and #97 approved by Leviathan-c137 and merged (#97 after merging staging in, STATUS/ai-use kept from both sides) → staging `dc3874a`; branch `release/v1.0.0`; final regression with JSON reports; verification matrix generated
+- Evidence: `evidence/final/release-v1.0.0.txt` on `dc3874a` (application code = `v0.3.0-rc1`): server tsc OK, 34 files / 140 passed; client 1 passed + build OK; E2E 20 passed; Docker build OK; 0 failed, 0 skipped. `docs/final/verification-matrix.md` from `evidence/final/run-dc3874a/`: 120 TEST IDs PASS, 53 requirements PASS, 4 NOT RUN (NFR-07/08/09/11, run on the deployed release)
+- Decisions: none new; no migration since `v0.2.0-sprint2`
+- Open issues: release PR needs approval → tag `v1.0.0` → deploy; then post-deploy checks, NFR-08 final, redeploy + retrieve (NFR-07), fresh clone (NFR-11), CI secret scan (NFR-09); UAT handoff to TH-018_P9
+- Next session: tag + deploy + cloud checks
+### 2026-12-05 — FN-U1 prep: NFR-08 script, final UAT cases — Claude + Sxr1n
+- Done: `deploy/nfr08_measure.py` (TEST-NFR08-01: tops bob up to 5,000 transactions with ฿1.00 receipts, idempotent; 1 warm-up + 20 timed requests each for `/api/overview` and history page 1; nearest-rank p95 vs 500 ms); `docs/uat/final-uat-cases.md` v0.1 (reuse plan for UAT-01–05, UAT-01 not re-runnable as written; new UAT-06–08 for Sprint 2–3 on a fresh "Wallet UAT" account)
+- Evidence: script run locally twice against the dev server (target 300): 294 added then 0 added, 2/2 PASS (local timings are not NFR-08 evidence); UAT-06–08 rehearsal on a local build of `a598ef3` (temporary Playwright script, not committed): 1 passed, every expected value matched
+- Decisions (Sxr1n, 2026-12-05): NFR-08 is measured with bob on the deployed `v1.0.0`
+- Pre-final NFR-08 on the cloud (`a56ebe5`, Sxr1n, Cloud Shell, 2026-12-05 15:01 UTC): bob topped up 632 → 5,000; p95 overview 51 ms, history page 1 47 ms (target ≤ 500), 2/2 PASS → `evidence/final/nfr08-pre-a56ebe5.txt`. First attempt hit a Cloud Shell DNS error → retry added (`c945011`)
+- Open issues: PR #96 (FN-T1) and this PR need review; partner dates for the re-test; repo still in OneDrive
+- Next session: FN-Q1/FN-R1 — release `v1.0.0`, final run + matrix, NFR-07/08/09/11 on the deployed release
+### 2026-12-03 — FN-T1 final traceability, DoD review, debt register — Claude + Sxr1n
+- Done: #95 merged (`a598ef3`); `submission/final/trace_matrix.py` builds the REQ → final-result matrix from the JSON reports of one run (+ manual NFR checks); traceability v0.25 (NFR-01/02 include the Sprint 2–3 access AC, §4b access checks for all 19 protected endpoints, gaps updated); DoD v0.2 (R8 independent UAT); `docs/final/dod-review.md`; technical debt register TD-01..TD-07 in `docs/changes.md`
+- Evidence: dry run on `a598ef3` (scratchpad, not final evidence): server 140, client 1, E2E 20 passed, 0 failed/skipped; matrix: 53 requirements PASS, 4 NOT RUN (NFR-07/08/09/11 per-release checks); 120 TEST IDs match test titles both ways; GitHub API: 67/67 PRs merged to main/staging have a teammate approval
+- Decisions: none (NFR-08 measurement approach still open)
+- Open issues: **NFR-08 never measured**; UAT cases for Sprint 2–3 not drafted yet; partner reply about #92 and UAT-05 step 6; repo still in OneDrive
+- Next session: FN-U1 prep → FN-Q1/FN-R1
+### 2026-11-29 — Submission confirmations — Claude + Sxr1n
+- Done: #91 merged (`fb42a82`); Lab 6 credential channel (Discord DM, 2026-11-28 23:44) and contributions; Lab 7 retrospective marked confirmed; D2 C.3 plan and DEF-02 severity (major) confirmed by both students
+- Evidence: confirmations given by Sxr1n for both students on 2026-11-29
+- Decisions: none new
+- Open issues: UAT-05 step 6 (partner); partner answer on the #92 report run; build and submit Lab 6 / Lab 7 / D2 PDFs with IDs; move the repo out of OneDrive
+- Next session: Final (13 Dec) planning
+### 2026-11-29 — Lab 6 Part D controlled exercise DEF-03 — Claude + Sxr1n
+- Done: #90 merged (`67b880a`); exercise `98efb05` (DEF-01 fix removed on `exercise/lab6-controlled`) deployed by Sxr1n as no-traffic revision `s87ce2df5-00008-yon` (tag `uat2`); partner Issue #92 → DEF-03 (triage comment); RED/GREEN; PR #93 approved by Leviathan-c137, CI run 46264866431, merged `e855c57`; corrected `4769ba2` as `s87ce2df5-00009-jow`; partner re-test PASS 20:20, #92 closed; Lab 6 Part D, version table, limitations; DEF-03 in the register; D2 A.2 row; Lab 7 D.4b UAT row
+- Evidence: `evidence/lab6/DEF03-red.txt` (TEST-F04-08 1 failed on `98efb05`), `DEF03-green.txt` (server 34 files / 140, client 1 + build, E2E 20; 0 failed, 0 skipped); `/api/health` checks: `uat2` = `98efb05` then `4769ba2`, live = `a56ebe5` throughout
+- Decisions (Sxr1n, 2026-11-29): option B — controlled exercise run by the team without asking the TA first; isolated by a no-traffic tagged revision; no release to `main` (corrected code = `v0.3.0-rc1`)
+- Open issues: alice History has only one ฿100 receipt, so the run that produced #92 saved nothing (asked the partner on #92); UAT-05 step 6; Lab 6 credential channel/date and contributions; Lab 7 retrospective confirmation; build and submit the three PDFs
+- Next session: confirm the open items → build Lab 6 / Lab 7 / D2 PDFs with IDs → submit
+### 2026-11-29 — Lab 6 Part A results: partner UAT of our product — Claude + Sxr1n
+- Done: UAT Team TH-018_P9 sign-off record + gap report received (2026-11-29) → UAT cases v0.7 §4 result record; DEF-01 CLOSED (partner re-test PASS); Lab 6 report header, Part C (no findings), acceptance record, limitations, appendix; D2 A.2 and E.6 rows; `build_report.py` appends gitignored PDFs (`<!-- append-pdf: -->`)
+- Evidence: partner PDFs kept out of git (student IDs) as `submission/lab6/appendix-partner-signoff.pdf`, `appendix-partner-gap-report.pdf`; test build of the Lab 6 PDF 20 pages incl. appendix
+- Decisions: testers named by initials in committed docs; full names/IDs only in the PDF
+- Open issues: UAT-05 step 6 not run by the partner; controlled defect exercise (§3.5, 0 findings) — TA not asked yet as far as the repo shows; Lab 6 credential channel/date, contributions; Lab 7 D.4b says UAT not executed (PR #90) → update
+- Next session: fill remaining Lab 6 TODOs → build Lab 6 / Lab 7 / D2 PDFs with IDs → submit
+### 2026-11-29 — Lab 6 Part B: our UAT of the partner (TH-018_P9) — Claude + Sxr1n (+ Leviathan-c137 on Discord)
+- Done: #89 merged (approved by Leviathan-c137, CI 6/6) → staging `ebd7a60`; ran the partner's UAT-01–04 on https://s4ea94b90-4d7hbszvwq-as.a.run.app (16:08–16:35 Bangkok) and extra cases X-01–X-06; results, evidence log and draft defects DEF-P-01..04 in `docs/uat/partner-uat-execution.md`
+- Evidence: UAT-01 FAIL (no public board at `/`; no waiting count on the operator page; IN_SERVICE shown ~8.7 s after the call, page polls every 4 s), UAT-02 PASS (400 DUPLICATE_TICKET), UAT-03 PASS (403 ×4, board unchanged), UAT-04 PASS; X-01 BR-02 PASS, X-02 BR-03 PASS, X-03 cancel PASS, X-04 logout 401 PASS, X-05 sign-in form keeps the previous password after logout (FAIL → DEF-P-04, reproduced in Chrome and Edge); screenshots `submission/lab6/img/E-B-*`
+- Decisions: none for our product. Defect severities (001/004 Major, 002/003 Minor) proposed by Claude, confirmed by Sxr1n and Leviathan-c137 on 2026-11-29
+- Re-test: partner fixed all four (PR #27/#28 → `fd43971`); re-test 20:34–20:40: DEF-P-01/03/04 PASS, DEF-P-02 PASS with limitation (count not refreshed after actions); decision **Accepted with documented minor limitations** (both testers), sign-off sent ~20:46
+- Open issues: UAT-02–04 not re-run on `fd43971`; partner Cloud Run revision not supplied; ask the partner for the deployed commit/revision (their `/health` has no version; their `main` `958e3af` is after tag `v1.0.0-sprint1` `8fe4ee8`) and who created ticket #1 before our run; re-test after their fixes; §5 acceptance decision; Part A (their UAT of us) still pending
+- Next session: partner re-test → Lab 6 report and D2 Lab 6 rows → PDFs with student IDs
+### 2026-11-29 — Lab 7 PDF (submission state) — Claude + Sxr1n
+- Done: #88 merged (approved by Leviathan-c137 on `45f6f40`, CI 6/6) → staging `2e98a0b`; Lab 7 D.4b status after `v0.3.0-rc1` (DEF-01 released, DEF-02 closed, resolved debt, UAT pending); cover notes the live service now runs `v0.3.0-rc1`; AI-use row in Part D
+- Evidence: `git diff v0.2.0-sprint2 v0.3.0-rc1 -- server/src client/src server/prisma` = `ReceiveMoneyPage.tsx` + removed `e2e-void.ts` (CHG-01 unchanged); test build `Lab7-CHG01.pdf` 40 pages = cover 1 + [11, 21, 3, 4], cover shows deployed `a56ebe5`
+- Decisions: none new
+- Open issues: both students confirm D.3 → remove "DRAFT"; build with `STUDENT_IDS` and submit; Lab 6 UAT and D2 Lab 6 rows
+- Next session: Lab 6 partner UAT → Lab 6 / D2 PDFs
+### 2026-11-28 — D2-RC fill D2 items that needed the candidate — Claude + Sxr1n
+- Done: UAT cases v0.6 (#87, deployed revision added); D2 Part A.1 (TEST-F06-07 on the candidate), A.2 (register summary by source), B.2 (F-11 and F-12 demonstrations, 8 captioned screenshots), C.2 (F-15 test excerpt, run and screenshot), C.3 updated, Part E.1–E.6; DEF-02 registered (Lab 5 seed defect, found 2026-11-07 and fixed before D1, missing from the register)
+- Evidence: `evidence/d2/A1-critical-journey-rc1.txt` (1 passed), `C2-f15-rc1.txt` (5 passed), `E3-cross-feature-rc1.txt` (8 passed, 21 filtered by `-t`), `B2-C2-screenshots-run.txt` (screen values read by the script); all on staging `bd49b09`, application code identical to `a56ebe5`; screenshots in `submission/d2/img/` from local dev servers (temporary Playwright script, not committed); test build D2 93 pages = cover 1 + [2, 37, 15, 30, 8]
+- Decisions: screenshots and UI journeys are taken locally, not on the cloud, while the Lab 6 partner UAT uses alice and bob there; DEF-02 severity "major" is Claude's proposal for the team to confirm
+- Open issues: Lab 6 rows in A.2 and the DEF-01 re-test wait for the partner UAT; C.3 plan still needs confirmation by both students; Lab 6 partner details not yet in the repo
+- Next session: Lab 6 partner UAT (both roles) → Lab 6 / Lab 7 / D2 PDFs with student IDs
+### 2026-11-28 — D2-RC release v0.3.0-rc1 + deploy — Claude + Sxr1n
+- Done: release PR #85 approved by Leviathan-c137 (on `73f3e96`, CI 6/6) and merged to `main` (`a56ebe5`); annotated tag `v0.3.0-rc1` pushed; Deploy demo run 46158159954 (CI 6/6, deploy, smoke 4/4 PASS); UAT cases header filled with the RC SHA/tag/URL; DEF-01 → FIXED (released, re-test pending); Issues #51 and #81 closed by #85
+- Evidence: run 46158159954, revision `s87ce2df5-00007-lk8`; live `/api/health` version `a56ebe5112242ab3217f02b6ecea2c27defdccdd`, `/api/ready` 200 (checked by Claude after the deploy); no migration in this release; post-deploy checks **11/11 PASS** (`evidence/d2/post-deploy-v0.3.0-rc1.txt`, run by Sxr1n in Cloud Shell 2026-11-28 16:11 UTC, transcribed from a screenshot)
+- Decisions: none new
+- Open issues: partner UAT and DEF-01 re-test; D2-RC items (A.1, A.2, B.2, C.2, Part E)
+- Next session: UAT handoff → D2-RC items → PDFs
 ### 2026-11-28 — D2-RC release v0.3.0-rc1 (prep) — Claude + Sxr1n
 - Done: #82 (DEF-01), #84 (UAT cases v0.4) and #83 (D2 parts, after merging staging in to resolve STATUS/ai-use conflicts by keeping both sides) merged, all approved by Leviathan-c137 with CI 6/6 → staging `d9fa4c8`; branch `release/v0.3.0-rc1`; traceability v0.24 (AC-F04-08 row, FR-11 link, header version)
 - Evidence: `evidence/d2/release-v0.3.0-rc1.txt` on `d9fa4c8`: server tsc OK, 34 files / 140 tests passed; client 1 test + build OK; E2E 20 passed; Docker image build OK; 0 failed, 0 skipped. UAT v0.4 rehearsal (local, `6a46b12`, not UAT evidence): every expected value in UAT-01–05 matched
