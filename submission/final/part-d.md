@@ -99,6 +99,6 @@ No real passwords or tokens appear in this document or the repository.
 
 ## D.8 Product Definition of Done review
 
-Definition of Done: page {{page:DOD}}. **TO FILL**: the release rows below are completed after the deploy and the final UAT.
+Definition of Done: page {{page:DOD}}. The release checks R1–R7 ran on the deployed `v1.0.0`; **TO FILL**: R8 after the final UAT re-test.
 
 <!-- include: docs/final/dod-review.md -->
