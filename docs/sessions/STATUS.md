@@ -2,7 +2,7 @@
 
 ## Current
 - Phase / next checkpoint: D1, Lab 5, D2, Lab 6, Lab 7 submitted. **Final due 13 Dec 23:59** (exam period 1–11 Dec)
-- Next session: FN-U1 final UAT re-test by TH-018_P9 → video → fill and build the final PDF
+- Next session: none planned — submit the final PDF on LEB2 (13 Dec 23:59); optional: remove the `uat2` tag (TD-07)
 - Latest release on main: **`v1.0.0`** (commit `7358faa`, PR #98, 2026-12-11); previous `v0.3.0-rc1` (`a56ebe5`, PR #85), `v0.2.0-sprint2` (`76aaabc`), `v0.1.0-sprint1` (`e1747cb`)
 - Active staging branch: `staging/sprint-2` (from `staging/sprint-1` `3fd73fe`; contracts PR #49 merged)
 - Deployed URL / version: https://s87ce2df5-4d7hbszvwq-as.a.run.app — `7358faa` = `v1.0.0` (revision `s87ce2df5-00011-dph`, Deploy demo run 48870952727 attempt 3)
@@ -10,21 +10,21 @@
 ## Feature board
 | F-ID | Name | Sprint | Status | Owner | Contract | Issue/PR | Evidence |
 |---|---|---|---|---|---|---|---|
-| F-01 | Authentication and session | 1 | TESTED | Sxr1n | sprint-1/F01-auth.md | #1 | red `e9f9653`, green `56ac71d` (evidence/d1/F01-*.txt) |
-| F-02 | Administrator user access | 1 | TESTED | Sxr1n | sprint-1/F02-admin-user-access.md | #2 | red `50c09ff`, green `1090928` (evidence/d1/F02-*.txt) |
-| F-03 | Opening balance | 1 | TESTED | Leviathan-c137 | sprint-1/F03-opening-balance.md | #3 / PR #16 | red `0849955`, green `3f3aae5`, closed `b2a4f70` (evidence/d1/F03-*.txt) |
-| F-04 | Receive money | 1 | TESTED | Leviathan-c137 | sprint-1/F04-receive-money.md | #4 / PR #17 | red `295c90b`, green `b2a4f70` (evidence/d1/F04-*.txt) |
-| F-05 | Make a payment or record a charge | 1 | TESTED | Leviathan-c137 | sprint-1/F05-payment-charge.md | #5 / PR #18 | red `f615c47`, green `6f52657` (evidence/d1/F05-*.txt) |
-| F-06 | Overview, summary and history | 1 | TESTED | Sxr1n | sprint-1/F06-overview-history.md | #6 | red `c5848da`, green `7850d4e` (evidence/d1/F06-*.txt) |
-| F-07 | Account management | 2 | TESTED | Sxr1n | sprint-2/F07-account-management.md | #50 / PR #56 | red `e25946a`, green `3a75c2f` (evidence/d2/F07-*.txt) |
+| F-01 | Authentication and session | 1 | ACCEPTED | Sxr1n | sprint-1/F01-auth.md | #1 | red `e9f9653`, green `56ac71d` (evidence/d1/F01-*.txt) |
+| F-02 | Administrator user access | 1 | ACCEPTED | Sxr1n | sprint-1/F02-admin-user-access.md | #2 | red `50c09ff`, green `1090928` (evidence/d1/F02-*.txt) |
+| F-03 | Opening balance | 1 | ACCEPTED | Leviathan-c137 | sprint-1/F03-opening-balance.md | #3 / PR #16 | red `0849955`, green `3f3aae5`, closed `b2a4f70` (evidence/d1/F03-*.txt) |
+| F-04 | Receive money | 1 | ACCEPTED | Leviathan-c137 | sprint-1/F04-receive-money.md | #4 / PR #17 | red `295c90b`, green `b2a4f70` (evidence/d1/F04-*.txt) |
+| F-05 | Make a payment or record a charge | 1 | ACCEPTED | Leviathan-c137 | sprint-1/F05-payment-charge.md | #5 / PR #18 | red `f615c47`, green `6f52657` (evidence/d1/F05-*.txt) |
+| F-06 | Overview, summary and history | 1 | ACCEPTED | Sxr1n | sprint-1/F06-overview-history.md | #6 | red `c5848da`, green `7850d4e` (evidence/d1/F06-*.txt) |
+| F-07 | Account management | 2 | ACCEPTED | Sxr1n | sprint-2/F07-account-management.md | #50 / PR #56 | red `e25946a`, green `3a75c2f` (evidence/d2/F07-*.txt) |
 | F-08 | Opening balance management | 2 | TESTED | Sxr1n | sprint-2/F08-opening-balance-management.md | #51 / PR #57 | red `51eeffc`, green `c341d6d`, NFR-05 `ced1120` (evidence/d2/F08-*.txt, NFR05-*.txt) |
-| F-09 | Transfers | 2 | TESTED | Leviathan-c137 | sprint-2/F09-transfers.md | #52 | red `769742f`, green `c36a003` (evidence/d2/F09-*.txt) |
+| F-09 | Transfers | 2 | ACCEPTED | Leviathan-c137 | sprint-2/F09-transfers.md | #52 | red `769742f`, green `c36a003` (evidence/d2/F09-*.txt) |
 | F-10 | Loans given and taken | 2 | TESTED | Leviathan-c137 | sprint-2/F10-loans.md | #53 | red `cbf9735`, green `e98d37d` (evidence/d2/F10-*.txt) |
-| F-11 | Transaction corrections | 2 | TESTED | Leviathan-c137 | sprint-2/F11-transaction-corrections.md | #54 | red `7888ac1`, green `fb0336f` (evidence/d2/F11-*.txt) |
-| F-12 | Search and filter | 2 | TESTED | Sxr1n | sprint-2/F12-search-filter.md | #55 / PR #58 | red `37675b2`, green `63d377b` (evidence/d2/F12-*.txt) |
-| F-13 | Favourite transactions | 3 | TESTED | Sxr1n | sprint-3/F13-favourites.md | #62 / PR #66 | red `c4b8f42`, green `748556f` (evidence/d2/F13-*.txt) |
-| F-14 | Duplicate transaction | 3 | TESTED | Sxr1n | sprint-3/F14-duplicate.md | #60 | red `255be65`, green `b5cc4a3` (evidence/d2/F14-*.txt) |
-| F-15 | Category spending | 3 | TESTED | Sxr1n | sprint-3/F15-category-spending.md | #61 / PR #64 | red `7f2ea52`, green `0e291ae` (evidence/d2/F15-*.txt) |
+| F-11 | Transaction corrections | 2 | ACCEPTED | Leviathan-c137 | sprint-2/F11-transaction-corrections.md | #54 | red `7888ac1`, green `fb0336f` (evidence/d2/F11-*.txt) |
+| F-12 | Search and filter | 2 | ACCEPTED | Sxr1n | sprint-2/F12-search-filter.md | #55 / PR #58 | red `37675b2`, green `63d377b` (evidence/d2/F12-*.txt) |
+| F-13 | Favourite transactions | 3 | ACCEPTED | Sxr1n | sprint-3/F13-favourites.md | #62 / PR #66 | red `c4b8f42`, green `748556f` (evidence/d2/F13-*.txt) |
+| F-14 | Duplicate transaction | 3 | ACCEPTED | Sxr1n | sprint-3/F14-duplicate.md | #60 | red `255be65`, green `b5cc4a3` (evidence/d2/F14-*.txt) |
+| F-15 | Category spending | 3 | ACCEPTED | Sxr1n | sprint-3/F15-category-spending.md | #61 / PR #64 | red `7f2ea52`, green `0e291ae` (evidence/d2/F15-*.txt) |
 | F-16 | Period reports | 3 | TESTED | Sxr1n | sprint-3/F16-period-reports.md | #63 / PR #65 | red `a82b171`, green `c5d7c81` (evidence/d2/F16-*.txt) |
 
 ## Work split (ตกลง 2026-11-07, แก้ตามวันส่ง LEB2: D1 + Lab 5 ส่ง 15 Nov)
@@ -47,6 +47,12 @@
 | DEF-01 | Receive money shows a stale balance after Save (#81) | minor | CLOSED (partner re-test PASS on `v0.3.0-rc1`, 2026-11-29) |
 
 ## Session log (ใหม่สุดอยู่บนสุด)
+### 2026-12-13 — FN-U1 final UAT re-test + final PDF — Claude + Sxr1n
+- Done: B.4 contributions confirmed by both students; final UAT re-test by วอดส์ (TH-018_P9) on `v1.0.0` recorded (UAT cases v0.3 §4, signed record PDF as appendix 25 of the final PDF); 13 features ACCEPTED (features v0.9), F-08/F-10/F-16 stay TESTED (no UAT case); DoD review v0.3 (R8 Met); final builder appends `.pdf` appendices unchanged; video recorded by both students (Part E)
+- Evidence: `evidence/final/uat-final-record-TH018P9.pdf` — UAT-02–UAT-08 7/7 PASS, 2026-12-13 13:30–14:12, `/api/health` = `7358faa`, no `[UAT]` Issue; input deviations in UAT-07/08 (note/search `Dining`, category `Electricity`) recorded in Part D.3; video rehearsal on a local build (temporary Playwright script, not committed)
+- Decisions: ACCEPTED = TESTED + passed by the independent UAT Team on a release (Lab 6 or final)
+- Open issues: UAT screenshots stay with the UAT Team; TD-07 `uat2` tag
+- Next session: none — submit on LEB2
 ### 2026-12-12 — FN-R1 release v1.0.0 + cloud checks — Claude + Sxr1n
 - Done: PR #98 approved by Leviathan-c137 (on `df888e7`, CI 6/6 after re-running a secret-scan job hit by a GitHub API 5xx) and merged (`7358faa`); annotated tag `v1.0.0`; deployed; final PDF builder + Parts A–E (`submission/final/`, test build 154 pages); traceability v0.26, DoD review v0.2, final UAT cases v0.2 (release filled in); `deploy/nfr07_snapshot.py`
 - Evidence: Deploy demo run 48870952727 — attempt 1 failed at the migration job (Cloud SQL `s87ce2df5-pg` 409 invalidState; live `/api/ready` 503 on the old release too; instance RUNNABLE ALWAYS when checked); attempt 2 OK, revision `s87ce2df5-00010-5nc`, smoke 4/4; post-deploy 11/11 (`evidence/final/post-deploy-v1.0.0.txt`); NFR-08 p95 37/37 ms (`nfr08-v1.0.0.txt`); NFR-07 redeploy (attempt 3, revision `00011-dph`) same fingerprint (`nfr07-v1.0.0.txt`); NFR-11 fresh clone PASS (`nfr11-v1.0.0.txt`); NFR-09 CI run 48870952525; regression on `7358faa`: server 140, client 1, E2E 20, Docker OK, 0 failed/skipped (`regression-v1.0.0-7358faa.txt`); matrix 57/57 PASS (`docs/final/verification-matrix.md`)
