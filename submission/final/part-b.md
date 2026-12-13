@@ -43,7 +43,7 @@ Review findings by Sxr1n on PR #17 (quoted from the review):
 
 ## B.4 Contributions
 
-**TO CONFIRM by both students** (counts from `git log` and the GitHub API on 2026-12-12):
+Confirmed by both students on 2026-12-13 (Leviathan-c137 in the PR #99 review, Sxr1n in the team chat). Counts from `git log` and the GitHub API on 2026-12-12:
 
 | Student | Features and work owned | Reviews | Commits |
 |---|---|---|---|
