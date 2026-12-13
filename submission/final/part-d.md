@@ -39,13 +39,13 @@ TDD red/green evidence per feature is listed in the feature contracts (§9 of ea
 
 ## D.3 Independent UAT and re-test
 
-Tester: UAT Team TH-018_P9 (Lab 6: students P.D. and N.K., full names in the appendix of the submitted Lab 6 PDF; the final record left the tester name blank).
+Tester: UAT Team TH-018_P9 (Lab 6: students P.D. and N.K., full names in the appendix of the submitted Lab 6 PDF; final round: วอดส์ of the same team).
 
 | Round | Cases | Version | Result |
 |---|---|---|---|
 | Lab 6 (2026-11-29) | UAT-01–UAT-05 (Sprint 1 scope) | `v0.3.0-rc1` (`a56ebe5`, revision `s87ce2df5-00007-lk8`) | UAT-01–04 PASS; UAT-05 PASS for steps 1–4 and 7, step 6 not run; DEF-01 re-test PASS; ACCEPTED (pages from {{page:UAT1}}) |
 | Lab 6 controlled exercise (2026-11-29) | Issue #92 → DEF-03 | `98efb05` → corrected `4769ba2` (no-traffic tag `uat2`) | re-test PASS at 20:20 |
-| Final (2026-12-13, 13:30–14:12 Bangkok) | UAT-02–UAT-05 reused (incl. UAT-05 step 6), UAT-06–UAT-08 new for Sprint 2–3 | `v1.0.0` (`7358faa`, revision `s87ce2df5-00011-dph`; the tester read `7358faa…` at `/api/health` before starting) | 7/7 PASS, no defect; record from page {{page:UATF}}, as received in `evidence/final/uat-final-record-TH018P9.md` |
+| Final (2026-12-13, 13:30–14:12 Bangkok) | UAT-02–UAT-05 reused (incl. UAT-05 step 6), UAT-06–UAT-08 new for Sprint 2–3 | `v1.0.0` (`7358faa`, revision `s87ce2df5-00011-dph`; the tester read `7358faa…` at `/api/health` before starting) | 7/7 PASS, no defect; cases from page {{page:UATF}}, signed-off record as received from page {{page:UATR}} (`evidence/final/uat-final-record-TH018P9.pdf`) |
 
 Deviations in the final round, recorded as the tester reported them: in UAT-07 the note and the search text were `Dining` instead of `UAT07 lunch` / `UAT07`; in UAT-08 the category was `Electricity` and the note `Groceries (Expense)` instead of `Groceries` / `UAT08 market`. The steps and expected balances were the same, so the checks still apply; the expected-value columns name the planned inputs. The screenshots named in the record stay with the UAT Team.
 

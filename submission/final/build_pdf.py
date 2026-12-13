@@ -8,6 +8,7 @@ can point at pages inside the same PDF. The cover reads the deployed version fro
 import html
 import importlib.util
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -51,6 +52,7 @@ APPENDICES = [
     ('DOD', 'Product Definition of Done', 'docs/dod.md'),
     ('UAT1', 'Lab 6 UAT cases and results (Sprint 1)', 'docs/uat/sprint-1-uat-cases.md'),
     ('UATF', 'Final UAT cases and re-test records', 'docs/uat/final-uat-cases.md'),
+    ('UATR', 'Final UAT sign-off record from TH-018_P9 (as received)', 'evidence/final/uat-final-record-TH018P9.pdf'),
     ('SETUP', 'README (setup, tests, Docker)', 'README.md'),
     ('DEPLOY', 'Deployment procedure', 'docs/labs/lab05/deployment.md'),
 ]
@@ -69,8 +71,13 @@ def main():
         text = text.replace('](img/', '](../img/').replace('</script', '<\\/script')
         return f'<h1 class="part">Part {letter} — {html.escape(title)}</h1>\n<script type="text/markdown">{text}</script>'
 
-    app_counts = [render(f'app-{k}', d1.part_body(f'Appendix {i}', t, [f], expand).replace('Part Appendix', 'Appendix', 1))
-                  for i, (k, t, f) in enumerate(APPENDICES, 1)]
+    def appendix(i, k, t, f):
+        if f.endswith('.pdf'):  # a received document is appended unchanged
+            shutil.copyfile(ROOT / f, OUT / f'app-{k}.pdf')
+            return d1.pages(OUT / f'app-{k}.pdf')
+        return render(f'app-{k}', d1.part_body(f'Appendix {i}', t, [f], expand).replace('Part Appendix', 'Appendix', 1))
+
+    app_counts = [appendix(i, *a) for i, a in enumerate(APPENDICES, 1)]
 
     def layout(first, part_counts):
         page, spans = first, []
