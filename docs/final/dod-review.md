@@ -4,8 +4,8 @@
 |---|---|
 | DoD reviewed | `docs/dod.md` v0.2 |
 | Reviewed on | 2026-12-03, staging `a598ef3` (application code = `v0.3.0-rc1`); release rows updated 2026-12-12 on `v1.0.0` |
-| Final release | `v1.0.0` = `7358faa` (release PR #98, approved by Leviathan-c137), deployed as revision `s87ce2df5-00011-dph`; R8 waits for the final UAT re-test (FN-U1) |
-| Document version | 0.2 |
+| Final release | `v1.0.0` = `7358faa` (release PR #98, approved by Leviathan-c137), deployed as revision `s87ce2df5-00011-dph`; final UAT re-test 7/7 PASS on 2026-12-13 |
+| Document version | 0.3 |
 
 Status: **Met** (evidence below) · **Met with exceptions** (exceptions listed) · **Pending v1.0.0** (the check runs on the final release) · **Not met**.
 
@@ -33,10 +33,11 @@ Status: **Met** (evidence below) · **Met with exceptions** (exceptions listed) 
 | R5 | Fresh clone migrates, seeds, runs and tests (NFR-11) | Met | Fresh clone of tag `v1.0.0`: 4 migrations, seed, health = `7358faa`, login 200 (`evidence/final/nfr11-v1.0.0.txt`); the tests run on a fresh CI checkout of `7358faa` (run 48870952525) |
 | R6 | Known limitations, failed and skipped tests listed | Met | 0 failed, 0 skipped on `7358faa`; DEF-01–03 CLOSED, TD-01–TD-07 open with next actions (`docs/changes.md`) |
 | R7 | CI green on the release commit; deployed `/api/health` = release commit; post-deploy checks | Met with exceptions | Deploy demo run 48870952727: `/api/health` = `7358faa`, smoke 4/4; post-deploy 11/11 (`evidence/final/post-deploy-v1.0.0.txt`); NFR-07 redeploy + retrieve PASS, NFR-08 p95 37 ms | Attempt 1 failed at the migration job: Cloud SQL `s87ce2df5-pg` refused connections (409 invalidState) and the live `/api/ready` was 503 on the old release too; the instance was RUNNABLE again shortly after and attempt 2 passed with no change |
-| R8 | Independent UAT re-test on the release | Pending (FN-U1) | `v0.3.0-rc1`: ACCEPTED by TH-018_P9 (Lab 6); UAT-05 step 6 still not run |
+| R8 | Independent UAT re-test on the release | Met | TH-018_P9 on `v1.0.0` (`/api/health` = `7358faa`), 2026-12-13: UAT-02–UAT-08 7/7 PASS incl. UAT-05 step 6, no defect (`docs/uat/final-uat-cases.md` §4, `evidence/final/uat-final-record-TH018P9.md`); inputs in UAT-07/08 differed from the plan, noted in Part D.3 |
 
 ## 3. Revision history
 | Ver | Date | Change | Reason |
 |---|---|---|---|
 | 0.1 | 2026-12-03 | First review against DoD v0.2 before `v1.0.0` | FN-T1 |
 | 0.2 | 2026-12-12 | Release rows R1–R7 on `v1.0.0`; items 3, 5, 10 updated | FN-R1 |
+| 0.3 | 2026-12-13 | R8 Met: final UAT re-test 7/7 PASS | FN-U1 |
